@@ -1,0 +1,4751 @@
+{
+    "evaluation_settings": {
+        "board_size": 19,
+        "win_length": 6,
+        "opening_positions": 5,
+        "games_per_matchup": 10,
+        "opening_stones": 9,
+        "opening_seed": 20261208,
+        "color_swapping": true
+    },
+    "matchups": {
+        "Minimax vs AlphaZero": {
+            "games": 10,
+            "opening_positions": 5,
+            "a_wins": 3,
+            "b_wins": 7,
+            "draws": 0,
+            "a_win_rate_%": 30.0,
+            "b_win_rate_%": 70.0,
+            "draw_rate_%": 0.0,
+            "a_avg_decision_time_s": 2.9680965349721005,
+            "b_avg_decision_time_s": 0.03940534391233606,
+            "avg_game_length_turns": 24.2,
+            "individual_games": [
+                {
+                    "game": 1,
+                    "matchup": "Minimax vs AlphaZero",
+                    "opening_position": 1,
+                    "A_color": 1,
+                    "starting_player": -1,
+                    "winner": "A",
+                    "total_turns": 19,
+                    "turns_after_opening": 13,
+                    "total_stones_after_opening": 28,
+                    "opening_moves": [
+                        [
+                            9,
+                            9
+                        ],
+                        [
+                            8,
+                            11
+                        ],
+                        [
+                            11,
+                            8
+                        ],
+                        [
+                            12,
+                            10
+                        ],
+                        [
+                            10,
+                            6
+                        ],
+                        [
+                            9,
+                            10
+                        ],
+                        [
+                            8,
+                            13
+                        ],
+                        [
+                            11,
+                            5
+                        ],
+                        [
+                            11,
+                            10
+                        ]
+                    ],
+                    "moves_after_opening": [
+                        {
+                            "player": "B",
+                            "move": [
+                                9,
+                                11
+                            ],
+                            "decision_time_s": 0.17228120798245072
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                8,
+                                10
+                            ],
+                            "decision_time_s": 0.16985679103527218
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                8,
+                                8
+                            ],
+                            "decision_time_s": 3.0116392920026556
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                9,
+                                7
+                            ],
+                            "decision_time_s": 3.038319917046465
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                7,
+                                9
+                            ],
+                            "decision_time_s": 0.00012524996418505907
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                12,
+                                4
+                            ],
+                            "decision_time_s": 3.416708204895258e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                10,
+                                10
+                            ],
+                            "decision_time_s": 3.02472987503279
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                11,
+                                11
+                            ],
+                            "decision_time_s": 2.8990499160718173
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                7,
+                                7
+                            ],
+                            "decision_time_s": 8.579203858971596e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                12,
+                                12
+                            ],
+                            "decision_time_s": 2.920802216976881e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                14,
+                                10
+                            ],
+                            "decision_time_s": 3.0291017499985173
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                13,
+                                10
+                            ],
+                            "decision_time_s": 3.036714707966894
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                15,
+                                10
+                            ],
+                            "decision_time_s": 7.149996235966682e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                12,
+                                8
+                            ],
+                            "decision_time_s": 0.18289137503597885
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                10,
+                                12
+                            ],
+                            "decision_time_s": 3.0025091660209
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                13,
+                                9
+                            ],
+                            "decision_time_s": 3.058660582988523
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                9,
+                                13
+                            ],
+                            "decision_time_s": 8.475000504404306e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                14,
+                                8
+                            ],
+                            "decision_time_s": 2.8749927878379822e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                10,
+                                9
+                            ],
+                            "decision_time_s": 3.019845874980092
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                10,
+                                8
+                            ],
+                            "decision_time_s": 3.0777790839783847
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                10,
+                                7
+                            ],
+                            "decision_time_s": 8.041702676564455e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                10,
+                                11
+                            ],
+                            "decision_time_s": 2.933293581008911e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                11,
+                                9
+                            ],
+                            "decision_time_s": 3.0686233330052346
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                13,
+                                11
+                            ],
+                            "decision_time_s": 3.051353416987695
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                8,
+                                6
+                            ],
+                            "decision_time_s": 5.970802158117294e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                14,
+                                12
+                            ],
+                            "decision_time_s": 2.7959002181887627e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                12,
+                                9
+                            ],
+                            "decision_time_s": 3.011195250088349
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                8,
+                                9
+                            ],
+                            "decision_time_s": 0.0018139169551432133
+                        }
+                    ],
+                    "a_avg_decision_time_s": 2.809381148794533,
+                    "b_avg_decision_time_s": 0.03754901486016544
+                },
+                {
+                    "game": 2,
+                    "matchup": "Minimax vs AlphaZero",
+                    "opening_position": 1,
+                    "A_color": -1,
+                    "starting_player": -1,
+                    "winner": "A",
+                    "total_turns": 22,
+                    "turns_after_opening": 16,
+                    "total_stones_after_opening": 34,
+                    "opening_moves": [
+                        [
+                            9,
+                            9
+                        ],
+                        [
+                            8,
+                            11
+                        ],
+                        [
+                            11,
+                            8
+                        ],
+                        [
+                            12,
+                            10
+                        ],
+                        [
+                            10,
+                            6
+                        ],
+                        [
+                            9,
+                            10
+                        ],
+                        [
+                            8,
+                            13
+                        ],
+                        [
+                            11,
+                            5
+                        ],
+                        [
+                            11,
+                            10
+                        ]
+                    ],
+                    "moves_after_opening": [
+                        {
+                            "player": "A",
+                            "move": [
+                                10,
+                                9
+                            ],
+                            "decision_time_s": 3.0464822499779984
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                7,
+                                12
+                            ],
+                            "decision_time_s": 3.001676541985944
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                6,
+                                13
+                            ],
+                            "decision_time_s": 5.791697185486555e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                12,
+                                7
+                            ],
+                            "decision_time_s": 2.8957962058484554e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                8,
+                                12
+                            ],
+                            "decision_time_s": 3.0061711670132354
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                8,
+                                10
+                            ],
+                            "decision_time_s": 3.008414249983616
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                8,
+                                9
+                            ],
+                            "decision_time_s": 6.11250288784504e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                8,
+                                14
+                            ],
+                            "decision_time_s": 2.7290894649922848e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                5,
+                                10
+                            ],
+                            "decision_time_s": 3.0550965419970453
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                6,
+                                11
+                            ],
+                            "decision_time_s": 3.0286123340483755
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                4,
+                                9
+                            ],
+                            "decision_time_s": 9.320792742073536e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                9,
+                                14
+                            ],
+                            "decision_time_s": 2.9582995921373367e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                7,
+                                10
+                            ],
+                            "decision_time_s": 3.053811499965377
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                6,
+                                10
+                            ],
+                            "decision_time_s": 3.045143208000809
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                4,
+                                10
+                            ],
+                            "decision_time_s": 7.937499321997166e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                10,
+                                10
+                            ],
+                            "decision_time_s": 2.987496554851532e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                7,
+                                11
+                            ],
+                            "decision_time_s": 3.028167625074275
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                7,
+                                9
+                            ],
+                            "decision_time_s": 3.0019657080993056
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                7,
+                                8
+                            ],
+                            "decision_time_s": 7.391604594886303e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                7,
+                                13
+                            ],
+                            "decision_time_s": 2.862501423805952e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                5,
+                                11
+                            ],
+                            "decision_time_s": 3.0403751670382917
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                9,
+                                11
+                            ],
+                            "decision_time_s": 3.013491583056748
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                4,
+                                11
+                            ],
+                            "decision_time_s": 7.608393207192421e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                10,
+                                11
+                            ],
+                            "decision_time_s": 3.5208999179303646e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                5,
+                                9
+                            ],
+                            "decision_time_s": 3.0121589159825817
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                4,
+                                8
+                            ],
+                            "decision_time_s": 3.0617980420356616
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                3,
+                                7
+                            ],
+                            "decision_time_s": 5.862500984221697e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                9,
+                                13
+                            ],
+                            "decision_time_s": 2.645899076014757e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                5,
+                                7
+                            ],
+                            "decision_time_s": 3.0282858330756426
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                5,
+                                8
+                            ],
+                            "decision_time_s": 3.0583910000277683
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                5,
+                                6
+                            ],
+                            "decision_time_s": 6.941694300621748e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                5,
+                                12
+                            ],
+                            "decision_time_s": 2.6999972760677338e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                6,
+                                8
+                            ],
+                            "decision_time_s": 3.0448061670176685
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                4,
+                                6
+                            ],
+                            "decision_time_s": 0.0018624160438776016
+                        }
+                    ],
+                    "a_avg_decision_time_s": 2.8631505694680124,
+                    "b_avg_decision_time_s": 5.016666545998305e-05
+                },
+                {
+                    "game": 3,
+                    "matchup": "Minimax vs AlphaZero",
+                    "opening_position": 2,
+                    "A_color": 1,
+                    "starting_player": -1,
+                    "winner": "B",
+                    "total_turns": 22,
+                    "turns_after_opening": 16,
+                    "total_stones_after_opening": 34,
+                    "opening_moves": [
+                        [
+                            9,
+                            9
+                        ],
+                        [
+                            7,
+                            10
+                        ],
+                        [
+                            6,
+                            8
+                        ],
+                        [
+                            11,
+                            7
+                        ],
+                        [
+                            4,
+                            10
+                        ],
+                        [
+                            4,
+                            8
+                        ],
+                        [
+                            10,
+                            5
+                        ],
+                        [
+                            12,
+                            3
+                        ],
+                        [
+                            9,
+                            5
+                        ]
+                    ],
+                    "moves_after_opening": [
+                        {
+                            "player": "B",
+                            "move": [
+                                11,
+                                10
+                            ],
+                            "decision_time_s": 0.18460779206361622
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                10,
+                                6
+                            ],
+                            "decision_time_s": 0.17105479096062481
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                10,
+                                8
+                            ],
+                            "decision_time_s": 3.0024634159635752
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                12,
+                                6
+                            ],
+                            "decision_time_s": 3.0810260419966653
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                8,
+                                10
+                            ],
+                            "decision_time_s": 8.000002708286047e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                13,
+                                5
+                            ],
+                            "decision_time_s": 2.816703636199236e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                12,
+                                5
+                            ],
+                            "decision_time_s": 3.0035995839862153
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                12,
+                                4
+                            ],
+                            "decision_time_s": 3.0167905000271276
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                12,
+                                2
+                            ],
+                            "decision_time_s": 6.333400961011648e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                12,
+                                7
+                            ],
+                            "decision_time_s": 2.8542010113596916e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                9,
+                                8
+                            ],
+                            "decision_time_s": 3.0318905409658328
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                9,
+                                7
+                            ],
+                            "decision_time_s": 3.0783097909297794
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                9,
+                                6
+                            ],
+                            "decision_time_s": 5.362497176975012e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                8,
+                                6
+                            ],
+                            "decision_time_s": 0.18201641703490168
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                9,
+                                10
+                            ],
+                            "decision_time_s": 3.0667457500239834
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                9,
+                                11
+                            ],
+                            "decision_time_s": 3.0364134579431266
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                9,
+                                12
+                            ],
+                            "decision_time_s": 7.966696284711361e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                11,
+                                9
+                            ],
+                            "decision_time_s": 0.20235054194927216
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                11,
+                                8
+                            ],
+                            "decision_time_s": 3.0364190000109375
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                12,
+                                8
+                            ],
+                            "decision_time_s": 3.0841808749828488
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                8,
+                                8
+                            ],
+                            "decision_time_s": 7.441698107868433e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                13,
+                                8
+                            ],
+                            "decision_time_s": 2.929195761680603e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                11,
+                                6
+                            ],
+                            "decision_time_s": 3.0064530830131844
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                13,
+                                4
+                            ],
+                            "decision_time_s": 3.014337959000841
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                10,
+                                7
+                            ],
+                            "decision_time_s": 6.0875085182487965e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                14,
+                                5
+                            ],
+                            "decision_time_s": 0.18444500002078712
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                11,
+                                4
+                            ],
+                            "decision_time_s": 3.083006375003606
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                11,
+                                5
+                            ],
+                            "decision_time_s": 3.0490976659348235
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                11,
+                                3
+                            ],
+                            "decision_time_s": 7.729209028184414e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                10,
+                                4
+                            ],
+                            "decision_time_s": 0.1835833330405876
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                15,
+                                4
+                            ],
+                            "decision_time_s": 3.0049385420279577
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                16,
+                                4
+                            ],
+                            "decision_time_s": 3.025384209002368
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                10,
+                                2
+                            ],
+                            "decision_time_s": 0.00011570798233151436
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                10,
+                                3
+                            ],
+                            "decision_time_s": 2.337503246963024e-05
+                        }
+                    ],
+                    "a_avg_decision_time_s": 3.0388160494258045,
+                    "b_avg_decision_time_s": 0.06159845384536311
+                },
+                {
+                    "game": 4,
+                    "matchup": "Minimax vs AlphaZero",
+                    "opening_position": 2,
+                    "A_color": -1,
+                    "starting_player": -1,
+                    "winner": "A",
+                    "total_turns": 22,
+                    "turns_after_opening": 16,
+                    "total_stones_after_opening": 34,
+                    "opening_moves": [
+                        [
+                            9,
+                            9
+                        ],
+                        [
+                            7,
+                            10
+                        ],
+                        [
+                            6,
+                            8
+                        ],
+                        [
+                            11,
+                            7
+                        ],
+                        [
+                            4,
+                            10
+                        ],
+                        [
+                            4,
+                            8
+                        ],
+                        [
+                            10,
+                            5
+                        ],
+                        [
+                            12,
+                            3
+                        ],
+                        [
+                            9,
+                            5
+                        ]
+                    ],
+                    "moves_after_opening": [
+                        {
+                            "player": "A",
+                            "move": [
+                                5,
+                                8
+                            ],
+                            "decision_time_s": 3.061562041984871
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                7,
+                                8
+                            ],
+                            "decision_time_s": 3.055972875095904
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                3,
+                                8
+                            ],
+                            "decision_time_s": 8.412497118115425e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                8,
+                                8
+                            ],
+                            "decision_time_s": 2.8582988306879997e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                6,
+                                9
+                            ],
+                            "decision_time_s": 3.0565643329173326
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                8,
+                                11
+                            ],
+                            "decision_time_s": 3.0007024579681456
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                4,
+                                7
+                            ],
+                            "decision_time_s": 7.65420263633132e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                9,
+                                12
+                            ],
+                            "decision_time_s": 2.7999980375170708e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                8,
+                                7
+                            ],
+                            "decision_time_s": 3.018126375041902
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                9,
+                                6
+                            ],
+                            "decision_time_s": 3.0075109170284122
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                5,
+                                10
+                            ],
+                            "decision_time_s": 8.779193740338087e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                11,
+                                4
+                            ],
+                            "decision_time_s": 2.970895729959011e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                6,
+                                7
+                            ],
+                            "decision_time_s": 3.07121116691269
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                6,
+                                6
+                            ],
+                            "decision_time_s": 3.082094500074163
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                6,
+                                5
+                            ],
+                            "decision_time_s": 8.354196324944496e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                6,
+                                10
+                            ],
+                            "decision_time_s": 2.9416987672448158e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                5,
+                                6
+                            ],
+                            "decision_time_s": 3.0435920410091057
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                8,
+                                9
+                            ],
+                            "decision_time_s": 3.0206550410948694
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                4,
+                                5
+                            ],
+                            "decision_time_s": 5.441601388156414e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                9,
+                                10
+                            ],
+                            "decision_time_s": 2.662499900907278e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                7,
+                                6
+                            ],
+                            "decision_time_s": 3.000743916956708
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                8,
+                                6
+                            ],
+                            "decision_time_s": 3.0176528330193833
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                4,
+                                6
+                            ],
+                            "decision_time_s": 7.245794404298067e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                10,
+                                6
+                            ],
+                            "decision_time_s": 2.6583904400467873e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                7,
+                                9
+                            ],
+                            "decision_time_s": 3.0858694999478757
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                7,
+                                7
+                            ],
+                            "decision_time_s": 3.0001148749142885
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                7,
+                                5
+                            ],
+                            "decision_time_s": 0.00011899997480213642
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                7,
+                                11
+                            ],
+                            "decision_time_s": 2.7416041120886803e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                8,
+                                5
+                            ],
+                            "decision_time_s": 3.0392732499167323
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                4,
+                                9
+                            ],
+                            "decision_time_s": 3.031671999953687
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                3,
+                                10
+                            ],
+                            "decision_time_s": 0.00010404200293123722
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                9,
+                                4
+                            ],
+                            "decision_time_s": 3.4334021620452404e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                3,
+                                9
+                            ],
+                            "decision_time_s": 3.0352197089232504
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                5,
+                                9
+                            ],
+                            "decision_time_s": 0.0018938330467790365
+                        }
+                    ],
+                    "a_avg_decision_time_s": 2.8683573147670054,
+                    "b_avg_decision_time_s": 5.7036544603761286e-05
+                },
+                {
+                    "game": 5,
+                    "matchup": "Minimax vs AlphaZero",
+                    "opening_position": 3,
+                    "A_color": 1,
+                    "starting_player": -1,
+                    "winner": "B",
+                    "total_turns": 36,
+                    "turns_after_opening": 30,
+                    "total_stones_after_opening": 62,
+                    "opening_moves": [
+                        [
+                            9,
+                            9
+                        ],
+                        [
+                            8,
+                            8
+                        ],
+                        [
+                            8,
+                            7
+                        ],
+                        [
+                            10,
+                            7
+                        ],
+                        [
+                            8,
+                            9
+                        ],
+                        [
+                            8,
+                            6
+                        ],
+                        [
+                            10,
+                            4
+                        ],
+                        [
+                            7,
+                            4
+                        ],
+                        [
+                            11,
+                            4
+                        ]
+                    ],
+                    "moves_after_opening": [
+                        {
+                            "player": "B",
+                            "move": [
+                                9,
+                                8
+                            ],
+                            "decision_time_s": 0.19320495799183846
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                7,
+                                9
+                            ],
+                            "decision_time_s": 0.20277604192961007
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                8,
+                                5
+                            ],
+                            "decision_time_s": 3.000699375057593
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                9,
+                                6
+                            ],
+                            "decision_time_s": 3.013558959006332
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                6,
+                                3
+                            ],
+                            "decision_time_s": 8.67500202730298e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                11,
+                                8
+                            ],
+                            "decision_time_s": 3.1833071261644363e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                10,
+                                9
+                            ],
+                            "decision_time_s": 3.0555621249368414
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                13,
+                                9
+                            ],
+                            "decision_time_s": 3.030817082966678
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                11,
+                                9
+                            ],
+                            "decision_time_s": 5.920801777392626e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                10,
+                                10
+                            ],
+                            "decision_time_s": 0.1844156669685617
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                10,
+                                8
+                            ],
+                            "decision_time_s": 3.0283904999960214
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                11,
+                                7
+                            ],
+                            "decision_time_s": 3.0342881249962375
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                12,
+                                6
+                            ],
+                            "decision_time_s": 0.22113624995108694
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                10,
+                                6
+                            ],
+                            "decision_time_s": 0.21024512499570847
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                7,
+                                11
+                            ],
+                            "decision_time_s": 3.031751166912727
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                6,
+                                12
+                            ],
+                            "decision_time_s": 3.071801459067501
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                8,
+                                10
+                            ],
+                            "decision_time_s": 7.191591430455446e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                9,
+                                10
+                            ],
+                            "decision_time_s": 0.20156895800027996
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                13,
+                                7
+                            ],
+                            "decision_time_s": 3.0539249579887837
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                14,
+                                7
+                            ],
+                            "decision_time_s": 3.04980658297427
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                12,
+                                7
+                            ],
+                            "decision_time_s": 9.03330510482192e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                13,
+                                8
+                            ],
+                            "decision_time_s": 0.18471116700675339
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                12,
+                                5
+                            ],
+                            "decision_time_s": 3.007219542050734
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                13,
+                                6
+                            ],
+                            "decision_time_s": 3.047352584078908
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                10,
+                                3
+                            ],
+                            "decision_time_s": 8.879194501787424e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                15,
+                                8
+                            ],
+                            "decision_time_s": 3.5499921068549156e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                11,
+                                5
+                            ],
+                            "decision_time_s": 3.0113423749571666
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                10,
+                                5
+                            ],
+                            "decision_time_s": 3.013259749975987
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                9,
+                                5
+                            ],
+                            "decision_time_s": 0.00011162494774907827
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                12,
+                                3
+                            ],
+                            "decision_time_s": 0.20850625005550683
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                11,
+                                3
+                            ],
+                            "decision_time_s": 3.000778542016633
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                11,
+                                2
+                            ],
+                            "decision_time_s": 3.0674912499962375
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                11,
+                                6
+                            ],
+                            "decision_time_s": 8.350005373358727e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                11,
+                                0
+                            ],
+                            "decision_time_s": 3.079092130064964e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                13,
+                                5
+                            ],
+                            "decision_time_s": 3.083689167047851
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                14,
+                                5
+                            ],
+                            "decision_time_s": 3.029516417067498
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                15,
+                                5
+                            ],
+                            "decision_time_s": 8.112494833767414e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                11,
+                                1
+                            ],
+                            "decision_time_s": 0.18877137498930097
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                13,
+                                2
+                            ],
+                            "decision_time_s": 3.001860750024207
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                13,
+                                3
+                            ],
+                            "decision_time_s": 3.060284750070423
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                13,
+                                4
+                            ],
+                            "decision_time_s": 8.558295667171478e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                14,
+                                2
+                            ],
+                            "decision_time_s": 0.21766520896926522
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                14,
+                                6
+                            ],
+                            "decision_time_s": 3.091266750008799
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                12,
+                                4
+                            ],
+                            "decision_time_s": 3.0898237919900566
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                10,
+                                2
+                            ],
+                            "decision_time_s": 8.174998220056295e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                15,
+                                7
+                            ],
+                            "decision_time_s": 3.5208999179303646e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                14,
+                                8
+                            ],
+                            "decision_time_s": 3.0627398749347776
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                14,
+                                9
+                            ],
+                            "decision_time_s": 3.0674726250581443
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                14,
+                                4
+                            ],
+                            "decision_time_s": 6.733299233019352e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                14,
+                                10
+                            ],
+                            "decision_time_s": 2.9082992114126682e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                15,
+                                9
+                            ],
+                            "decision_time_s": 3.1630302920239046
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                16,
+                                9
+                            ],
+                            "decision_time_s": 3.014108750037849
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                17,
+                                9
+                            ],
+                            "decision_time_s": 6.958295125514269e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                12,
+                                9
+                            ],
+                            "decision_time_s": 0.2198321659816429
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                16,
+                                10
+                            ],
+                            "decision_time_s": 3.088153207907453
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                17,
+                                11
+                            ],
+                            "decision_time_s": 3.0483794159954414
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                18,
+                                12
+                            ],
+                            "decision_time_s": 9.062502067536116e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                12,
+                                8
+                            ],
+                            "decision_time_s": 0.19226400007028133
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                16,
+                                11
+                            ],
+                            "decision_time_s": 3.0825798750156537
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                16,
+                                12
+                            ],
+                            "decision_time_s": 3.0913220410002396
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                12,
+                                10
+                            ],
+                            "decision_time_s": 7.050007116049528e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                12,
+                                11
+                            ],
+                            "decision_time_s": 2.391706220805645e-05
+                        }
+                    ],
+                    "a_avg_decision_time_s": 3.049742402838698,
+                    "b_avg_decision_time_s": 0.07582569133592187
+                },
+                {
+                    "game": 6,
+                    "matchup": "Minimax vs AlphaZero",
+                    "opening_position": 3,
+                    "A_color": -1,
+                    "starting_player": -1,
+                    "winner": "B",
+                    "total_turns": 17,
+                    "turns_after_opening": 11,
+                    "total_stones_after_opening": 24,
+                    "opening_moves": [
+                        [
+                            9,
+                            9
+                        ],
+                        [
+                            8,
+                            8
+                        ],
+                        [
+                            8,
+                            7
+                        ],
+                        [
+                            10,
+                            7
+                        ],
+                        [
+                            8,
+                            9
+                        ],
+                        [
+                            8,
+                            6
+                        ],
+                        [
+                            10,
+                            4
+                        ],
+                        [
+                            7,
+                            4
+                        ],
+                        [
+                            11,
+                            4
+                        ]
+                    ],
+                    "moves_after_opening": [
+                        {
+                            "player": "A",
+                            "move": [
+                                8,
+                                5
+                            ],
+                            "decision_time_s": 3.053553792065941
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                8,
+                                3
+                            ],
+                            "decision_time_s": 3.0187161669600755
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                8,
+                                4
+                            ],
+                            "decision_time_s": 7.016700692474842e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                7,
+                                7
+                            ],
+                            "decision_time_s": 0.2175499590812251
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                9,
+                                5
+                            ],
+                            "decision_time_s": 3.0006310420576483
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                11,
+                                3
+                            ],
+                            "decision_time_s": 2.8211388339987025
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                12,
+                                2
+                            ],
+                            "decision_time_s": 9.27499495446682e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                10,
+                                3
+                            ],
+                            "decision_time_s": 0.1888152500614524
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                7,
+                                5
+                            ],
+                            "decision_time_s": 3.0499301670351997
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                6,
+                                5
+                            ],
+                            "decision_time_s": 3.0175872499821708
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                5,
+                                5
+                            ],
+                            "decision_time_s": 8.150003850460052e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                10,
+                                5
+                            ],
+                            "decision_time_s": 3.1957984901964664e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                7,
+                                6
+                            ],
+                            "decision_time_s": 3.0072809170233086
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                9,
+                                8
+                            ],
+                            "decision_time_s": 2.800795291084796
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                5,
+                                4
+                            ],
+                            "decision_time_s": 4.9291993491351604e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                10,
+                                9
+                            ],
+                            "decision_time_s": 2.895889338105917e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                10,
+                                8
+                            ],
+                            "decision_time_s": 3.0352849579649046
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                9,
+                                7
+                            ],
+                            "decision_time_s": 3.0019583749817684
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                6,
+                                4
+                            ],
+                            "decision_time_s": 6.216601468622684e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                11,
+                                9
+                            ],
+                            "decision_time_s": 3.316602669656277e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                11,
+                                8
+                            ],
+                            "decision_time_s": 3.0174036249518394
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                12,
+                                8
+                            ],
+                            "decision_time_s": 1.8345782500691712
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                3,
+                                4
+                            ],
+                            "decision_time_s": 6.937503349035978e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                4,
+                                4
+                            ],
+                            "decision_time_s": 2.362497616559267e-05
+                        }
+                    ],
+                    "a_avg_decision_time_s": 2.8882382223479603,
+                    "b_avg_decision_time_s": 0.03390901392170539
+                },
+                {
+                    "game": 7,
+                    "matchup": "Minimax vs AlphaZero",
+                    "opening_position": 4,
+                    "A_color": 1,
+                    "starting_player": -1,
+                    "winner": "B",
+                    "total_turns": 14,
+                    "turns_after_opening": 8,
+                    "total_stones_after_opening": 18,
+                    "opening_moves": [
+                        [
+                            9,
+                            9
+                        ],
+                        [
+                            11,
+                            10
+                        ],
+                        [
+                            10,
+                            12
+                        ],
+                        [
+                            12,
+                            10
+                        ],
+                        [
+                            8,
+                            8
+                        ],
+                        [
+                            8,
+                            14
+                        ],
+                        [
+                            11,
+                            7
+                        ],
+                        [
+                            6,
+                            7
+                        ],
+                        [
+                            10,
+                            11
+                        ]
+                    ],
+                    "moves_after_opening": [
+                        {
+                            "player": "B",
+                            "move": [
+                                6,
+                                9
+                            ],
+                            "decision_time_s": 0.19062012492213398
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                12,
+                                7
+                            ],
+                            "decision_time_s": 0.19868170807603747
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                11,
+                                11
+                            ],
+                            "decision_time_s": 3.062704375013709
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                10,
+                                10
+                            ],
+                            "decision_time_s": 3.022549541085027
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                7,
+                                7
+                            ],
+                            "decision_time_s": 8.533301297575235e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                12,
+                                12
+                            ],
+                            "decision_time_s": 3.21660190820694e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                9,
+                                11
+                            ],
+                            "decision_time_s": 3.019881665939465
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                8,
+                                11
+                            ],
+                            "decision_time_s": 3.012045625015162
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                7,
+                                11
+                            ],
+                            "decision_time_s": 0.00012945802882313728
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                12,
+                                11
+                            ],
+                            "decision_time_s": 4.0624989196658134e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                9,
+                                10
+                            ],
+                            "decision_time_s": 3.000178583082743
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                9,
+                                8
+                            ],
+                            "decision_time_s": 3.00987054198049
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                9,
+                                7
+                            ],
+                            "decision_time_s": 7.800001185387373e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                9,
+                                12
+                            ],
+                            "decision_time_s": 3.1917006708681583e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                7,
+                                8
+                            ],
+                            "decision_time_s": 3.062735875020735
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                8,
+                                9
+                            ],
+                            "decision_time_s": 3.0263231249991804
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                8,
+                                7
+                            ],
+                            "decision_time_s": 6.858294364064932e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                10,
+                                7
+                            ],
+                            "decision_time_s": 2.562499139457941e-05
+                        }
+                    ],
+                    "a_avg_decision_time_s": 3.027036166517064,
+                    "b_avg_decision_time_s": 0.038979354000184686
+                },
+                {
+                    "game": 8,
+                    "matchup": "Minimax vs AlphaZero",
+                    "opening_position": 4,
+                    "A_color": -1,
+                    "starting_player": -1,
+                    "winner": "B",
+                    "total_turns": 19,
+                    "turns_after_opening": 13,
+                    "total_stones_after_opening": 28,
+                    "opening_moves": [
+                        [
+                            9,
+                            9
+                        ],
+                        [
+                            11,
+                            10
+                        ],
+                        [
+                            10,
+                            12
+                        ],
+                        [
+                            12,
+                            10
+                        ],
+                        [
+                            8,
+                            8
+                        ],
+                        [
+                            8,
+                            14
+                        ],
+                        [
+                            11,
+                            7
+                        ],
+                        [
+                            6,
+                            7
+                        ],
+                        [
+                            10,
+                            11
+                        ]
+                    ],
+                    "moves_after_opening": [
+                        {
+                            "player": "A",
+                            "move": [
+                                11,
+                                9
+                            ],
+                            "decision_time_s": 3.0554308330174536
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                11,
+                                8
+                            ],
+                            "decision_time_s": 3.0715202499413863
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                11,
+                                6
+                            ],
+                            "decision_time_s": 8.920906111598015e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                11,
+                                11
+                            ],
+                            "decision_time_s": 3.420806024223566e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                10,
+                                10
+                            ],
+                            "decision_time_s": 3.0343205829849467
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                9,
+                                11
+                            ],
+                            "decision_time_s": 2.9946197910467163
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                12,
+                                8
+                            ],
+                            "decision_time_s": 0.2033265419304371
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                10,
+                                9
+                            ],
+                            "decision_time_s": 0.18599700008053333
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                8,
+                                12
+                            ],
+                            "decision_time_s": 3.020633582957089
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                7,
+                                13
+                            ],
+                            "decision_time_s": 3.06853049993515
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                6,
+                                14
+                            ],
+                            "decision_time_s": 7.833295967429876e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                12,
+                                11
+                            ],
+                            "decision_time_s": 0.18322058394551277
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                8,
+                                10
+                            ],
+                            "decision_time_s": 3.035514416056685
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                7,
+                                9
+                            ],
+                            "decision_time_s": 3.060674042091705
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                6,
+                                8
+                            ],
+                            "decision_time_s": 7.862492930144072e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                11,
+                                13
+                            ],
+                            "decision_time_s": 2.9791961424052715e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                8,
+                                13
+                            ],
+                            "decision_time_s": 3.1273387499386445
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                8,
+                                11
+                            ],
+                            "decision_time_s": 3.0120230830507353
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                8,
+                                15
+                            ],
+                            "decision_time_s": 0.00010391697287559509
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                8,
+                                9
+                            ],
+                            "decision_time_s": 4.5291963033378124e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                7,
+                                10
+                            ],
+                            "decision_time_s": 3.0025122920051217
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                9,
+                                10
+                            ],
+                            "decision_time_s": 3.019392665941268
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                6,
+                                10
+                            ],
+                            "decision_time_s": 9.32919792830944e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                6,
+                                9
+                            ],
+                            "decision_time_s": 0.2510902499780059
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                7,
+                                12
+                            ],
+                            "decision_time_s": 3.0874945420073345
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                7,
+                                11
+                            ],
+                            "decision_time_s": 2.805172875057906
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                6,
+                                5
+                            ],
+                            "decision_time_s": 5.1165930926799774e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                6,
+                                6
+                            ],
+                            "decision_time_s": 2.745899837464094e-05
+                        }
+                    ],
+                    "a_avg_decision_time_s": 3.0282270147165815,
+                    "b_avg_decision_time_s": 0.05887611919648147
+                },
+                {
+                    "game": 9,
+                    "matchup": "Minimax vs AlphaZero",
+                    "opening_position": 5,
+                    "A_color": 1,
+                    "starting_player": -1,
+                    "winner": "B",
+                    "total_turns": 18,
+                    "turns_after_opening": 12,
+                    "total_stones_after_opening": 26,
+                    "opening_moves": [
+                        [
+                            9,
+                            9
+                        ],
+                        [
+                            7,
+                            11
+                        ],
+                        [
+                            6,
+                            13
+                        ],
+                        [
+                            5,
+                            9
+                        ],
+                        [
+                            10,
+                            9
+                        ],
+                        [
+                            9,
+                            8
+                        ],
+                        [
+                            7,
+                            7
+                        ],
+                        [
+                            3,
+                            8
+                        ],
+                        [
+                            10,
+                            11
+                        ]
+                    ],
+                    "moves_after_opening": [
+                        {
+                            "player": "B",
+                            "move": [
+                                8,
+                                11
+                            ],
+                            "decision_time_s": 0.23072091699577868
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                12,
+                                12
+                            ],
+                            "decision_time_s": 0.2454592090798542
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                8,
+                                9
+                            ],
+                            "decision_time_s": 3.0131670410046354
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                7,
+                                9
+                            ],
+                            "decision_time_s": 3.050758457975462
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                6,
+                                9
+                            ],
+                            "decision_time_s": 0.00010612502228468657
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                11,
+                                9
+                            ],
+                            "decision_time_s": 4.491698928177357e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                10,
+                                10
+                            ],
+                            "decision_time_s": 3.0763925830833614
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                10,
+                                12
+                            ],
+                            "decision_time_s": 3.0228809169493616
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                10,
+                                8
+                            ],
+                            "decision_time_s": 6.47080596536398e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                10,
+                                13
+                            ],
+                            "decision_time_s": 3.687501884996891e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                9,
+                                10
+                            ],
+                            "decision_time_s": 3.0565522089600563
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                7,
+                                8
+                            ],
+                            "decision_time_s": 3.109419499989599
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                6,
+                                7
+                            ],
+                            "decision_time_s": 9.787501767277718e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                11,
+                                12
+                            ],
+                            "decision_time_s": 4.416704177856445e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                8,
+                                10
+                            ],
+                            "decision_time_s": 3.0249534170143306
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                7,
+                                10
+                            ],
+                            "decision_time_s": 3.088149666902609
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                6,
+                                10
+                            ],
+                            "decision_time_s": 8.699996396899223e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                11,
+                                10
+                            ],
+                            "decision_time_s": 4.4791027903556824e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                9,
+                                11
+                            ],
+                            "decision_time_s": 3.107791458023712
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                6,
+                                8
+                            ],
+                            "decision_time_s": 3.0001899170456454
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                5,
+                                7
+                            ],
+                            "decision_time_s": 8.766609244048595e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                11,
+                                13
+                            ],
+                            "decision_time_s": 4.299997817724943e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                4,
+                                8
+                            ],
+                            "decision_time_s": 3.0689218749757856
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                5,
+                                8
+                            ],
+                            "decision_time_s": 3.063982415944338
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                11,
+                                8
+                            ],
+                            "decision_time_s": 5.866598803550005e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                11,
+                                11
+                            ],
+                            "decision_time_s": 2.995808608829975e-05
+                        }
+                    ],
+                    "a_avg_decision_time_s": 3.056929954822408,
+                    "b_avg_decision_time_s": 0.034066133882983456
+                },
+                {
+                    "game": 10,
+                    "matchup": "Minimax vs AlphaZero",
+                    "opening_position": 5,
+                    "A_color": -1,
+                    "starting_player": -1,
+                    "winner": "B",
+                    "total_turns": 53,
+                    "turns_after_opening": 47,
+                    "total_stones_after_opening": 96,
+                    "opening_moves": [
+                        [
+                            9,
+                            9
+                        ],
+                        [
+                            7,
+                            11
+                        ],
+                        [
+                            6,
+                            13
+                        ],
+                        [
+                            5,
+                            9
+                        ],
+                        [
+                            10,
+                            9
+                        ],
+                        [
+                            9,
+                            8
+                        ],
+                        [
+                            7,
+                            7
+                        ],
+                        [
+                            3,
+                            8
+                        ],
+                        [
+                            10,
+                            11
+                        ]
+                    ],
+                    "moves_after_opening": [
+                        {
+                            "player": "A",
+                            "move": [
+                                7,
+                                9
+                            ],
+                            "decision_time_s": 3.0830433750525117
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                7,
+                                10
+                            ],
+                            "decision_time_s": 3.035026833997108
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                7,
+                                8
+                            ],
+                            "decision_time_s": 9.583309292793274e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                7,
+                                12
+                            ],
+                            "decision_time_s": 0.20202716707717627
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                8,
+                                9
+                            ],
+                            "decision_time_s": 3.060401792055927
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                6,
+                                11
+                            ],
+                            "decision_time_s": 3.045216624974273
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                5,
+                                12
+                            ],
+                            "decision_time_s": 9.933300316333771e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                10,
+                                7
+                            ],
+                            "decision_time_s": 4.370801616460085e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                6,
+                                12
+                            ],
+                            "decision_time_s": 3.070622583036311
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                6,
+                                10
+                            ],
+                            "decision_time_s": 3.069743834086694
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                6,
+                                9
+                            ],
+                            "decision_time_s": 7.108296267688274e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                6,
+                                14
+                            ],
+                            "decision_time_s": 4.2291940189898014e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                5,
+                                11
+                            ],
+                            "decision_time_s": 3.097839333000593
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                8,
+                                8
+                            ],
+                            "decision_time_s": 3.077657415997237
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                4,
+                                12
+                            ],
+                            "decision_time_s": 0.00010108400601893663
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                9,
+                                7
+                            ],
+                            "decision_time_s": 4.0458980947732925e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                4,
+                                11
+                            ],
+                            "decision_time_s": 3.070385792059824
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                3,
+                                11
+                            ],
+                            "decision_time_s": 3.057965415995568
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                2,
+                                11
+                            ],
+                            "decision_time_s": 0.00010829197708517313
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                8,
+                                11
+                            ],
+                            "decision_time_s": 4.5332941226661205e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                4,
+                                10
+                            ],
+                            "decision_time_s": 3.079438792075962
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                5,
+                                10
+                            ],
+                            "decision_time_s": 3.0070427500177175
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                3,
+                                10
+                            ],
+                            "decision_time_s": 0.00011620798613876104
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                8,
+                                10
+                            ],
+                            "decision_time_s": 4.3625012040138245e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                7,
+                                13
+                            ],
+                            "decision_time_s": 3.0172551670111716
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                8,
+                                14
+                            ],
+                            "decision_time_s": 3.071648000041023
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                3,
+                                9
+                            ],
+                            "decision_time_s": 8.68749339133501e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                9,
+                                15
+                            ],
+                            "decision_time_s": 3.8624973967671394e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                9,
+                                13
+                            ],
+                            "decision_time_s": 3.0266210408881307
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                8,
+                                13
+                            ],
+                            "decision_time_s": 3.030688749975525
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                5,
+                                13
+                            ],
+                            "decision_time_s": 6.620795466005802e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                10,
+                                13
+                            ],
+                            "decision_time_s": 3.320805262774229e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                10,
+                                14
+                            ],
+                            "decision_time_s": 3.0465327500132844
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                11,
+                                15
+                            ],
+                            "decision_time_s": 3.0065849159145728
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                8,
+                                12
+                            ],
+                            "decision_time_s": 0.00010454095900058746
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                12,
+                                16
+                            ],
+                            "decision_time_s": 0.2717809589812532
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                10,
+                                12
+                            ],
+                            "decision_time_s": 3.029226916958578
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                7,
+                                15
+                            ],
+                            "decision_time_s": 3.0403013749746606
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                6,
+                                16
+                            ],
+                            "decision_time_s": 8.812500163912773e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                11,
+                                11
+                            ],
+                            "decision_time_s": 4.191603511571884e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                12,
+                                14
+                            ],
+                            "decision_time_s": 3.02596933406312
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                11,
+                                14
+                            ],
+                            "decision_time_s": 3.0010259579867125
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                9,
+                                14
+                            ],
+                            "decision_time_s": 9.970797691494226e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                13,
+                                14
+                            ],
+                            "decision_time_s": 0.2515740829985589
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                13,
+                                13
+                            ],
+                            "decision_time_s": 3.1071969169424847
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                14,
+                                12
+                            ],
+                            "decision_time_s": 3.040796707966365
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                10,
+                                16
+                            ],
+                            "decision_time_s": 9.666604455560446e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                15,
+                                11
+                            ],
+                            "decision_time_s": 3.2625044696033e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                11,
+                                12
+                            ],
+                            "decision_time_s": 3.0567616659682244
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                13,
+                                12
+                            ],
+                            "decision_time_s": 3.0066904579289258
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                12,
+                                12
+                            ],
+                            "decision_time_s": 0.00010745902545750141
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                11,
+                                13
+                            ],
+                            "decision_time_s": 0.3565766660030931
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                14,
+                                11
+                            ],
+                            "decision_time_s": 3.0108624580316246
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                12,
+                                13
+                            ],
+                            "decision_time_s": 3.0002728330437094
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                10,
+                                15
+                            ],
+                            "decision_time_s": 7.287506014108658e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                15,
+                                10
+                            ],
+                            "decision_time_s": 3.55839729309082e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                14,
+                                13
+                            ],
+                            "decision_time_s": 3.0756362499669194
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                14,
+                                10
+                            ],
+                            "decision_time_s": 3.0739067080430686
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                14,
+                                9
+                            ],
+                            "decision_time_s": 0.00010849989484995604
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                14,
+                                14
+                            ],
+                            "decision_time_s": 4.345795605331659e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                15,
+                                13
+                            ],
+                            "decision_time_s": 3.0905225418973714
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                16,
+                                13
+                            ],
+                            "decision_time_s": 3.0873123749624938
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                17,
+                                13
+                            ],
+                            "decision_time_s": 8.516700472682714e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                15,
+                                12
+                            ],
+                            "decision_time_s": 0.2532289170194417
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                13,
+                                11
+                            ],
+                            "decision_time_s": 3.100004459032789
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                16,
+                                14
+                            ],
+                            "decision_time_s": 3.010461458005011
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                12,
+                                10
+                            ],
+                            "decision_time_s": 8.599995635449886e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                17,
+                                15
+                            ],
+                            "decision_time_s": 3.929098602384329e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                13,
+                                8
+                            ],
+                            "decision_time_s": 3.1048877920256928
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                13,
+                                9
+                            ],
+                            "decision_time_s": 3.0120317910332233
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                13,
+                                10
+                            ],
+                            "decision_time_s": 8.416699711233377e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                12,
+                                11
+                            ],
+                            "decision_time_s": 0.24450875003822148
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                12,
+                                8
+                            ],
+                            "decision_time_s": 3.04245929105673
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                11,
+                                8
+                            ],
+                            "decision_time_s": 3.0846079159528017
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                10,
+                                8
+                            ],
+                            "decision_time_s": 0.00011154194362461567
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                14,
+                                8
+                            ],
+                            "decision_time_s": 0.3046634589554742
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                10,
+                                6
+                            ],
+                            "decision_time_s": 3.0006867080228403
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                11,
+                                7
+                            ],
+                            "decision_time_s": 3.127287916955538
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                9,
+                                5
+                            ],
+                            "decision_time_s": 9.650003630667925e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                11,
+                                6
+                            ],
+                            "decision_time_s": 0.25494737504050136
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                16,
+                                12
+                            ],
+                            "decision_time_s": 3.050909125013277
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                16,
+                                11
+                            ],
+                            "decision_time_s": 3.015871874988079
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                16,
+                                10
+                            ],
+                            "decision_time_s": 9.20839374884963e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                16,
+                                15
+                            ],
+                            "decision_time_s": 4.0041981264948845e-05
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                8,
+                                6
+                            ],
+                            "decision_time_s": 3.0572221250040457
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                8,
+                                5
+                            ],
+                            "decision_time_s": 3.1144753750413656
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                8,
+                                4
+                            ],
+                            "decision_time_s": 8.591695223003626e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                8,
+                                7
+                            ],
+                            "decision_time_s": 0.1912228330038488
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                6,
+                                6
+                            ],
+                            "decision_time_s": 3.0937845419393852
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                7,
+                                6
+                            ],
+                            "decision_time_s": 3.0065479170298204
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                5,
+                                6
+                            ],
+                            "decision_time_s": 9.333307389169931e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                9,
+                                6
+                            ],
+                            "decision_time_s": 0.21752395806834102
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                5,
+                                5
+                            ],
+                            "decision_time_s": 3.0303060410078615
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                4,
+                                4
+                            ],
+                            "decision_time_s": 3.000410292064771
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                10,
+                                5
+                            ],
+                            "decision_time_s": 8.19589477032423e-05
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                11,
+                                4
+                            ],
+                            "decision_time_s": 2.404197584837675e-05
+                        }
+                    ],
+                    "a_avg_decision_time_s": 3.0510865060229357,
+                    "b_avg_decision_time_s": 0.05314245487049144
+                }
+            ]
+        },
+        "Minimax vs PPO": {
+            "games": 10,
+            "opening_positions": 5,
+            "a_wins": 10,
+            "b_wins": 0,
+            "draws": 0,
+            "a_win_rate_%": 100.0,
+            "b_win_rate_%": 0.0,
+            "draw_rate_%": 0.0,
+            "a_avg_decision_time_s": 2.265272615336774,
+            "b_avg_decision_time_s": 0.0006761612807167694,
+            "avg_game_length_turns": 8.7,
+            "individual_games": [
+                {
+                    "game": 1,
+                    "matchup": "Minimax vs PPO",
+                    "opening_position": 1,
+                    "A_color": 1,
+                    "starting_player": -1,
+                    "winner": "A",
+                    "total_turns": 9,
+                    "turns_after_opening": 3,
+                    "total_stones_after_opening": 8,
+                    "opening_moves": [
+                        [
+                            9,
+                            9
+                        ],
+                        [
+                            8,
+                            11
+                        ],
+                        [
+                            11,
+                            8
+                        ],
+                        [
+                            12,
+                            10
+                        ],
+                        [
+                            10,
+                            6
+                        ],
+                        [
+                            9,
+                            10
+                        ],
+                        [
+                            8,
+                            13
+                        ],
+                        [
+                            11,
+                            5
+                        ],
+                        [
+                            11,
+                            10
+                        ]
+                    ],
+                    "moves_after_opening": [
+                        {
+                            "player": "B",
+                            "move": [
+                                9,
+                                11
+                            ],
+                            "decision_time_s": 0.0008013329934328794
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                10,
+                                11
+                            ],
+                            "decision_time_s": 0.000360167003236711
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                9,
+                                7
+                            ],
+                            "decision_time_s": 3.0676642500329763
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                8,
+                                8
+                            ],
+                            "decision_time_s": 3.015194542007521
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                11,
+                                11
+                            ],
+                            "decision_time_s": 0.0007727079791948199
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                9,
+                                12
+                            ],
+                            "decision_time_s": 0.0004922079388052225
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                7,
+                                9
+                            ],
+                            "decision_time_s": 3.0640189590631053
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                6,
+                                10
+                            ],
+                            "decision_time_s": 0.002140791970305145
+                        }
+                    ],
+                    "a_avg_decision_time_s": 2.287254635768477,
+                    "b_avg_decision_time_s": 0.0006066039786674082
+                },
+                {
+                    "game": 2,
+                    "matchup": "Minimax vs PPO",
+                    "opening_position": 1,
+                    "A_color": -1,
+                    "starting_player": -1,
+                    "winner": "A",
+                    "total_turns": 8,
+                    "turns_after_opening": 2,
+                    "total_stones_after_opening": 5,
+                    "opening_moves": [
+                        [
+                            9,
+                            9
+                        ],
+                        [
+                            8,
+                            11
+                        ],
+                        [
+                            11,
+                            8
+                        ],
+                        [
+                            12,
+                            10
+                        ],
+                        [
+                            10,
+                            6
+                        ],
+                        [
+                            9,
+                            10
+                        ],
+                        [
+                            8,
+                            13
+                        ],
+                        [
+                            11,
+                            5
+                        ],
+                        [
+                            11,
+                            10
+                        ]
+                    ],
+                    "moves_after_opening": [
+                        {
+                            "player": "A",
+                            "move": [
+                                10,
+                                9
+                            ],
+                            "decision_time_s": 3.0546887079253793
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                7,
+                                12
+                            ],
+                            "decision_time_s": 3.0496748329605907
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                10,
+                                10
+                            ],
+                            "decision_time_s": 0.000951124937273562
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                11,
+                                9
+                            ],
+                            "decision_time_s": 0.0004934580065310001
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                6,
+                                13
+                            ],
+                            "decision_time_s": 0.0018815420335158706
+                        }
+                    ],
+                    "a_avg_decision_time_s": 2.0354150276398286,
+                    "b_avg_decision_time_s": 0.000722291471902281
+                },
+                {
+                    "game": 3,
+                    "matchup": "Minimax vs PPO",
+                    "opening_position": 2,
+                    "A_color": 1,
+                    "starting_player": -1,
+                    "winner": "A",
+                    "total_turns": 9,
+                    "turns_after_opening": 3,
+                    "total_stones_after_opening": 8,
+                    "opening_moves": [
+                        [
+                            9,
+                            9
+                        ],
+                        [
+                            7,
+                            10
+                        ],
+                        [
+                            6,
+                            8
+                        ],
+                        [
+                            11,
+                            7
+                        ],
+                        [
+                            4,
+                            10
+                        ],
+                        [
+                            4,
+                            8
+                        ],
+                        [
+                            10,
+                            5
+                        ],
+                        [
+                            12,
+                            3
+                        ],
+                        [
+                            9,
+                            5
+                        ]
+                    ],
+                    "moves_after_opening": [
+                        {
+                            "player": "B",
+                            "move": [
+                                5,
+                                8
+                            ],
+                            "decision_time_s": 0.0004761660238727927
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                5,
+                                9
+                            ],
+                            "decision_time_s": 0.00038462504744529724
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                10,
+                                8
+                            ],
+                            "decision_time_s": 3.065691916970536
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                12,
+                                6
+                            ],
+                            "decision_time_s": 3.0689859580015764
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                6,
+                                9
+                            ],
+                            "decision_time_s": 0.0007772080134600401
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                7,
+                                8
+                            ],
+                            "decision_time_s": 0.0003752920310944319
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                8,
+                                10
+                            ],
+                            "decision_time_s": 3.087561250082217
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                7,
+                                11
+                            ],
+                            "decision_time_s": 0.002528084092773497
+                        }
+                    ],
+                    "a_avg_decision_time_s": 2.306191802286776,
+                    "b_avg_decision_time_s": 0.0005033227789681405
+                },
+                {
+                    "game": 4,
+                    "matchup": "Minimax vs PPO",
+                    "opening_position": 2,
+                    "A_color": -1,
+                    "starting_player": -1,
+                    "winner": "A",
+                    "total_turns": 8,
+                    "turns_after_opening": 2,
+                    "total_stones_after_opening": 6,
+                    "opening_moves": [
+                        [
+                            9,
+                            9
+                        ],
+                        [
+                            7,
+                            10
+                        ],
+                        [
+                            6,
+                            8
+                        ],
+                        [
+                            11,
+                            7
+                        ],
+                        [
+                            4,
+                            10
+                        ],
+                        [
+                            4,
+                            8
+                        ],
+                        [
+                            10,
+                            5
+                        ],
+                        [
+                            12,
+                            3
+                        ],
+                        [
+                            9,
+                            5
+                        ]
+                    ],
+                    "moves_after_opening": [
+                        {
+                            "player": "A",
+                            "move": [
+                                5,
+                                8
+                            ],
+                            "decision_time_s": 3.096417749999091
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                7,
+                                8
+                            ],
+                            "decision_time_s": 3.099947249982506
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                5,
+                                10
+                            ],
+                            "decision_time_s": 0.0014248749939724803
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                6,
+                                10
+                            ],
+                            "decision_time_s": 0.0005645409692078829
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                8,
+                                8
+                            ],
+                            "decision_time_s": 3.0464279160369188
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                3,
+                                8
+                            ],
+                            "decision_time_s": 0.0021509170765057206
+                        }
+                    ],
+                    "a_avg_decision_time_s": 2.3112359582737554,
+                    "b_avg_decision_time_s": 0.0009947079815901816
+                },
+                {
+                    "game": 5,
+                    "matchup": "Minimax vs PPO",
+                    "opening_position": 3,
+                    "A_color": 1,
+                    "starting_player": -1,
+                    "winner": "A",
+                    "total_turns": 9,
+                    "turns_after_opening": 3,
+                    "total_stones_after_opening": 8,
+                    "opening_moves": [
+                        [
+                            9,
+                            9
+                        ],
+                        [
+                            8,
+                            8
+                        ],
+                        [
+                            8,
+                            7
+                        ],
+                        [
+                            10,
+                            7
+                        ],
+                        [
+                            8,
+                            9
+                        ],
+                        [
+                            8,
+                            6
+                        ],
+                        [
+                            10,
+                            4
+                        ],
+                        [
+                            7,
+                            4
+                        ],
+                        [
+                            11,
+                            4
+                        ]
+                    ],
+                    "moves_after_opening": [
+                        {
+                            "player": "B",
+                            "move": [
+                                9,
+                                7
+                            ],
+                            "decision_time_s": 0.0006708329310640693
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                7,
+                                7
+                            ],
+                            "decision_time_s": 0.0003837910480797291
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                8,
+                                5
+                            ],
+                            "decision_time_s": 3.035353875020519
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                9,
+                                6
+                            ],
+                            "decision_time_s": 3.056774333002977
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                6,
+                                7
+                            ],
+                            "decision_time_s": 0.0009261250961571932
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                7,
+                                6
+                            ],
+                            "decision_time_s": 0.0004362909821793437
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                11,
+                                8
+                            ],
+                            "decision_time_s": 3.0797070839907974
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                6,
+                                3
+                            ],
+                            "decision_time_s": 0.0017059999518096447
+                        }
+                    ],
+                    "a_avg_decision_time_s": 2.2933853229915258,
+                    "b_avg_decision_time_s": 0.0006042600143700838
+                },
+                {
+                    "game": 6,
+                    "matchup": "Minimax vs PPO",
+                    "opening_position": 3,
+                    "A_color": -1,
+                    "starting_player": -1,
+                    "winner": "A",
+                    "total_turns": 10,
+                    "turns_after_opening": 4,
+                    "total_stones_after_opening": 10,
+                    "opening_moves": [
+                        [
+                            9,
+                            9
+                        ],
+                        [
+                            8,
+                            8
+                        ],
+                        [
+                            8,
+                            7
+                        ],
+                        [
+                            10,
+                            7
+                        ],
+                        [
+                            8,
+                            9
+                        ],
+                        [
+                            8,
+                            6
+                        ],
+                        [
+                            10,
+                            4
+                        ],
+                        [
+                            7,
+                            4
+                        ],
+                        [
+                            11,
+                            4
+                        ]
+                    ],
+                    "moves_after_opening": [
+                        {
+                            "player": "A",
+                            "move": [
+                                8,
+                                5
+                            ],
+                            "decision_time_s": 3.060977332992479
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                8,
+                                3
+                            ],
+                            "decision_time_s": 3.0004386249929667
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                8,
+                                4
+                            ],
+                            "decision_time_s": 0.000850207987241447
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                9,
+                                4
+                            ],
+                            "decision_time_s": 0.00046070804819464684
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                9,
+                                5
+                            ],
+                            "decision_time_s": 3.010137375094928
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                7,
+                                7
+                            ],
+                            "decision_time_s": 3.032113541965373
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                6,
+                                4
+                            ],
+                            "decision_time_s": 0.0007057089824229479
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                5,
+                                4
+                            ],
+                            "decision_time_s": 0.00048808299470692873
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                6,
+                                8
+                            ],
+                            "decision_time_s": 3.067702458007261
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                5,
+                                9
+                            ],
+                            "decision_time_s": 0.0020724160131067038
+                        }
+                    ],
+                    "a_avg_decision_time_s": 2.5289069581776857,
+                    "b_avg_decision_time_s": 0.0006261770031414926
+                },
+                {
+                    "game": 7,
+                    "matchup": "Minimax vs PPO",
+                    "opening_position": 4,
+                    "A_color": 1,
+                    "starting_player": -1,
+                    "winner": "A",
+                    "total_turns": 9,
+                    "turns_after_opening": 3,
+                    "total_stones_after_opening": 8,
+                    "opening_moves": [
+                        [
+                            9,
+                            9
+                        ],
+                        [
+                            11,
+                            10
+                        ],
+                        [
+                            10,
+                            12
+                        ],
+                        [
+                            12,
+                            10
+                        ],
+                        [
+                            8,
+                            8
+                        ],
+                        [
+                            8,
+                            14
+                        ],
+                        [
+                            11,
+                            7
+                        ],
+                        [
+                            6,
+                            7
+                        ],
+                        [
+                            10,
+                            11
+                        ]
+                    ],
+                    "moves_after_opening": [
+                        {
+                            "player": "B",
+                            "move": [
+                                11,
+                                11
+                            ],
+                            "decision_time_s": 0.000861584092490375
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                12,
+                                11
+                            ],
+                            "decision_time_s": 0.0006122919730842113
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                8,
+                                9
+                            ],
+                            "decision_time_s": 3.074021124979481
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                7,
+                                8
+                            ],
+                            "decision_time_s": 3.0917777499416843
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                11,
+                                12
+                            ],
+                            "decision_time_s": 0.0007282079895958304
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                12,
+                                12
+                            ],
+                            "decision_time_s": 0.00042529101483523846
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                5,
+                                6
+                            ],
+                            "decision_time_s": 3.0120104999514297
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                9,
+                                10
+                            ],
+                            "decision_time_s": 0.0022782919695600867
+                        }
+                    ],
+                    "a_avg_decision_time_s": 2.295021916710539,
+                    "b_avg_decision_time_s": 0.0006568437675014138
+                },
+                {
+                    "game": 8,
+                    "matchup": "Minimax vs PPO",
+                    "opening_position": 4,
+                    "A_color": -1,
+                    "starting_player": -1,
+                    "winner": "A",
+                    "total_turns": 8,
+                    "turns_after_opening": 2,
+                    "total_stones_after_opening": 6,
+                    "opening_moves": [
+                        [
+                            9,
+                            9
+                        ],
+                        [
+                            11,
+                            10
+                        ],
+                        [
+                            10,
+                            12
+                        ],
+                        [
+                            12,
+                            10
+                        ],
+                        [
+                            8,
+                            8
+                        ],
+                        [
+                            8,
+                            14
+                        ],
+                        [
+                            11,
+                            7
+                        ],
+                        [
+                            6,
+                            7
+                        ],
+                        [
+                            10,
+                            11
+                        ]
+                    ],
+                    "moves_after_opening": [
+                        {
+                            "player": "A",
+                            "move": [
+                                11,
+                                9
+                            ],
+                            "decision_time_s": 3.000207707984373
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                11,
+                                8
+                            ],
+                            "decision_time_s": 3.003609750070609
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                9,
+                                8
+                            ],
+                            "decision_time_s": 0.0008190000662580132
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                10,
+                                8
+                            ],
+                            "decision_time_s": 0.00038537499494850636
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                11,
+                                11
+                            ],
+                            "decision_time_s": 3.015749583952129
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                11,
+                                6
+                            ],
+                            "decision_time_s": 0.0019701659912243485
+                        }
+                    ],
+                    "a_avg_decision_time_s": 2.255384301999584,
+                    "b_avg_decision_time_s": 0.0006021875306032598
+                },
+                {
+                    "game": 9,
+                    "matchup": "Minimax vs PPO",
+                    "opening_position": 5,
+                    "A_color": 1,
+                    "starting_player": -1,
+                    "winner": "A",
+                    "total_turns": 9,
+                    "turns_after_opening": 3,
+                    "total_stones_after_opening": 7,
+                    "opening_moves": [
+                        [
+                            9,
+                            9
+                        ],
+                        [
+                            7,
+                            11
+                        ],
+                        [
+                            6,
+                            13
+                        ],
+                        [
+                            5,
+                            9
+                        ],
+                        [
+                            10,
+                            9
+                        ],
+                        [
+                            9,
+                            8
+                        ],
+                        [
+                            7,
+                            7
+                        ],
+                        [
+                            3,
+                            8
+                        ],
+                        [
+                            10,
+                            11
+                        ]
+                    ],
+                    "moves_after_opening": [
+                        {
+                            "player": "B",
+                            "move": [
+                                8,
+                                7
+                            ],
+                            "decision_time_s": 0.0008263750933110714
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                8,
+                                8
+                            ],
+                            "decision_time_s": 0.0004808749072253704
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                8,
+                                9
+                            ],
+                            "decision_time_s": 3.074267207994126
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                7,
+                                9
+                            ],
+                            "decision_time_s": 3.0302866670535877
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                9,
+                                7
+                            ],
+                            "decision_time_s": 0.0009614580776542425
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                10,
+                                7
+                            ],
+                            "decision_time_s": 0.0005863329861313105
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                6,
+                                9
+                            ],
+                            "decision_time_s": 0.002249125041998923
+                        }
+                    ],
+                    "a_avg_decision_time_s": 2.0356010000299043,
+                    "b_avg_decision_time_s": 0.0007137602660804987
+                },
+                {
+                    "game": 10,
+                    "matchup": "Minimax vs PPO",
+                    "opening_position": 5,
+                    "A_color": -1,
+                    "starting_player": -1,
+                    "winner": "A",
+                    "total_turns": 8,
+                    "turns_after_opening": 2,
+                    "total_stones_after_opening": 6,
+                    "opening_moves": [
+                        [
+                            9,
+                            9
+                        ],
+                        [
+                            7,
+                            11
+                        ],
+                        [
+                            6,
+                            13
+                        ],
+                        [
+                            5,
+                            9
+                        ],
+                        [
+                            10,
+                            9
+                        ],
+                        [
+                            9,
+                            8
+                        ],
+                        [
+                            7,
+                            7
+                        ],
+                        [
+                            3,
+                            8
+                        ],
+                        [
+                            10,
+                            11
+                        ]
+                    ],
+                    "moves_after_opening": [
+                        {
+                            "player": "A",
+                            "move": [
+                                7,
+                                9
+                            ],
+                            "decision_time_s": 3.052238625008613
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                7,
+                                10
+                            ],
+                            "decision_time_s": 3.0924027090659365
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                8,
+                                9
+                            ],
+                            "decision_time_s": 0.0009522909531369805
+                        },
+                        {
+                            "player": "B",
+                            "move": [
+                                6,
+                                9
+                            ],
+                            "decision_time_s": 0.0005106250755488873
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                7,
+                                8
+                            ],
+                            "decision_time_s": 3.0706976669607684
+                        },
+                        {
+                            "player": "A",
+                            "move": [
+                                7,
+                                6
+                            ],
+                            "decision_time_s": 0.001977916923351586
+                        }
+                    ],
+                    "a_avg_decision_time_s": 2.3043292294896673,
+                    "b_avg_decision_time_s": 0.0007314580143429339
+                }
+            ]
+        }
+    }
+}
