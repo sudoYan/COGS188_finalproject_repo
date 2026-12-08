@@ -61,12 +61,17 @@ class MinimaxAgent:
         self.start_time = time.perf_counter()
         self.deadline = self.start_time + self.time_limit
 
-        # Always have a legal fallback move.
-        candidates = self.get_candidate_moves(game)
-
-        if not candidates:
+        self.best_move = self.get_fallback_move(game)
+        if self.best_move is None:
             return None
 
+        try:
+            candidates = self.get_candidate_moves(game)
+        except SearchTimeout:
+            return self.best_move
+
+        if not candidates:
+            return self.best_move
         self.best_move = candidates[0]
 
         # Iterative deepening: retain the best result from
@@ -85,6 +90,17 @@ class MinimaxAgent:
     def check_time(self):
         if time.perf_counter() >= self.deadline:
             raise SearchTimeout
+
+    @staticmethod
+    def get_fallback_move(game):
+        empty = np.argwhere(game.board == 0)
+        if len(empty) == 0:
+            return None
+
+        center = np.array([game.size // 2, game.size // 2])
+        distances = np.sum((empty - center) ** 2, axis=1)
+        row, col = empty[int(np.argmin(distances))]
+        return int(row), int(col)
 
     @staticmethod
     def clone_game(game):
@@ -136,6 +152,7 @@ class MinimaxAgent:
         nearby = np.zeros_like(occupied)
 
         for dr in range(2 * r + 1):
+            self.check_time()
             for dc in range(2 * r + 1):
                 nearby |= padded[dr:dr + size, dc:dc + size]
 
@@ -149,6 +166,7 @@ class MinimaxAgent:
         blocking = []
 
         for row, col in positions:
+            self.check_time()
             board[row, col] = player
             own_win = self.check_win(board, row, col, game.win_len)
             board[row, col] = 0
@@ -170,12 +188,9 @@ class MinimaxAgent:
         # Tactical moves must not be discarded by the candidate cap.
         scored = []
 
-        base = self.evaluate_board(board, player, game.win_len)
-
         for row, col in positions:
-            board[row, col] = player
-            score = self.evaluate_board(board, player, game.win_len) - base
-            board[row, col] = 0
+            self.check_time()
+            score = self.evaluate_candidate(board, row, col, player, game.win_len)
 
             if (row, col) in blocking:
                 score += 10_000_000
@@ -196,6 +211,62 @@ class MinimaxAgent:
                 break
 
         return [(int(row), int(col)) for row, col in selected]
+
+    def evaluate_candidate(self, board, row, col, player, win_len):
+        before = self.evaluate_local_windows(board, row, col, player, win_len)
+        board[row, col] = player
+        try:
+            after = self.evaluate_local_windows(board, row, col, player, win_len)
+        finally:
+            board[row, col] = 0
+        return after - before
+
+    @staticmethod
+    def evaluate_local_windows(board, row, col, player, win_len):
+        opponent = -player
+        size = board.shape[0]
+        weights = [0, 2, 15, 120, 1200, 18000, 1000000]
+        total = 0
+
+        for dr, dc in ((0, 1), (1, 0), (1, 1), (1, -1)):
+            for offset in range(win_len):
+                start_r = row - offset * dr
+                start_c = col - offset * dc
+                end_r = start_r + (win_len - 1) * dr
+                end_c = start_c + (win_len - 1) * dc
+                if not (0 <= start_r < size and 0 <= start_c < size and
+                        0 <= end_r < size and 0 <= end_c < size):
+                    continue
+
+                cells = [
+                    board[start_r + i * dr, start_c + i * dc]
+                    for i in range(win_len)
+                ]
+                own = cells.count(player)
+                enemy = cells.count(opponent)
+                if (own and enemy) or (own == 0 and enemy == 0):
+                    continue
+
+                before_r = start_r - dr
+                before_c = start_c - dc
+                after_r = end_r + dr
+                after_c = end_c + dc
+                open_ends = int(
+                    0 <= before_r < size and 0 <= before_c < size and
+                    board[before_r, before_c] == 0
+                ) + int(
+                    0 <= after_r < size and 0 <= after_c < size and
+                    board[after_r, after_c] == 0
+                )
+
+                value = weights[max(own, enemy)]
+                if open_ends == 2:
+                    value *= 1.5
+                elif open_ends == 0:
+                    value *= 0.5
+                total += value if own else -value * 1.15
+
+        return total
 
     def evaluate_board(self, board, player, win_len):
         """
@@ -318,7 +389,7 @@ class MinimaxAgent:
     def minimax(self, game, depth, alpha, beta):
         self.nodes_searched += 1
 
-        if self.nodes_searched % 32 == 0:
+        if self.nodes_searched % 8 == 0:
             self.check_time()
 
         if game.is_over:

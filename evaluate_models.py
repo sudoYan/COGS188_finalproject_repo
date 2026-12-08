@@ -3,7 +3,6 @@ import json
 import random
 import time
 import math
-import copy
 from collections import deque
 from pathlib import Path
 
@@ -16,26 +15,49 @@ from connect6_minimax import MinimaxAgent
 from connect6_ppo import PPOAgent, load_ppo_checkpoint
 
 
-# Load the original game and AlphaZero implementation
-# from the notebook without executing training cells.
-notebook = json.loads(Path("FinalProject_Connectsix.ipynb").read_text())
-
-for cell_id in [5, 13, 15, 17, 21, 24]:
-    source = notebook["cells"][cell_id]["source"]
-    if isinstance(source, list):
-        source = "".join(source)
-    exec(source, globals())
+ROOT = Path(__file__).resolve().parent
 
 
-def load_bots():
+def load_notebook_agents():
+    """Load AlphaZero definitions by content, without running training cells."""
+    notebook = json.loads((ROOT / "FinalProject_Connectsix.ipynb").read_text())
+    code = [
+        "".join(cell.get("source", []))
+        for cell in notebook["cells"]
+        if cell.get("cell_type") == "code"
+    ]
+    required = (
+        "class ConnectGame:",
+        'if not hasattr(ConnectGame, "_az_patched"):',
+        "class PolicyValueNet(nn.Module):",
+        "class MCTS:",
+        "class AlphaZeroBot:",
+        "from connect6_tactics import tactical_move",
+    )
+    for marker in required:
+        matches = [source for source in code if marker in source]
+        if len(matches) != 1:
+            raise RuntimeError(
+                f"Expected one notebook cell containing {marker!r}; found {len(matches)}"
+            )
+        exec(matches[0], globals())
+
+
+load_notebook_agents()
+
+
+def load_bots(compute_budget_s=0.20):
+    if compute_budget_s <= 0:
+        raise ValueError("compute_budget_s must be positive")
+    torch.set_num_threads(1)
     device = torch.device("cpu")
 
     # Minimax
     minimax_bot = MinimaxAgent(
         depth=2,
         radius=2,
-        max_candidates=12,
-        time_limit=3.0
+        max_candidates=4,
+        time_limit=compute_budget_s
     )
 
     # AlphaZero
@@ -46,7 +68,7 @@ def load_bots():
     ).to(device)
 
     az_checkpoint = torch.load(
-        "az_connect6_19.pt",
+        ROOT / "az_connect6_19.pt",
         map_location=device,
         weights_only=True
     )
@@ -56,13 +78,14 @@ def load_bots():
 
     az_bot = AlphaZeroBot(
         az_net,
-        sims=200,
-        radius=2
+        sims=100_000,
+        radius=2,
+        time_limit=compute_budget_s
     )
 
     # PPO
     ppo_model = load_ppo_checkpoint(
-        "checkpoints/connect6_ppo.pt",
+        ROOT / "checkpoints/connect6_ppo.pt",
         device=device
     )
 
@@ -263,11 +286,37 @@ def play_one_game(
     }
 
 
+def paired_score_interval(
+    opening_score_differences,
+    n_bootstrap=10_000,
+    seed=20261208,
+):
+    differences = np.asarray(opening_score_differences, dtype=np.float64)
+    if differences.ndim != 1 or differences.size < 2:
+        raise ValueError("at least two paired opening score differences are required")
+    if not np.isfinite(differences).all():
+        raise ValueError("paired score differences must be finite")
+    if n_bootstrap < 1:
+        raise ValueError("n_bootstrap must be positive")
+
+    rng = np.random.default_rng(seed)
+    samples = rng.choice(
+        differences,
+        size=(n_bootstrap, differences.size),
+        replace=True,
+    ).mean(axis=1)
+    return float(differences.mean()), [
+        float(np.quantile(samples, 0.025)),
+        float(np.quantile(samples, 0.975)),
+    ]
+
+
 def tracked_arena(
     bot_a,
     bot_b,
     openings,
-    matchup_name
+    matchup_name,
+    compute_budget_s
 ):
     a_wins = 0
     b_wins = 0
@@ -309,12 +358,20 @@ def tracked_arena(
             else:
                 draws += 1
 
-            a_times.append(record["a_avg_decision_time_s"])
-            b_times.append(record["b_avg_decision_time_s"])
+            a_times.extend(
+                move["decision_time_s"]
+                for move in record["moves_after_opening"]
+                if move["player"] == "A"
+            )
+            b_times.extend(
+                move["decision_time_s"]
+                for move in record["moves_after_opening"]
+                if move["player"] == "B"
+            )
             game_lengths.append(record["total_turns"])
 
             print(
-                f"Game {game_number}/10: "
+                f"Game {game_number}/{2 * len(openings)}: "
                 f"Winner={record['winner']}, "
                 f"A color={a_color}, "
                 f"turns={record['total_turns']}",
@@ -323,6 +380,32 @@ def tracked_arena(
 
     n_games = len(game_records)
 
+    paired_score_differences = []
+    for opening in openings:
+        pair = [
+            record
+            for record in game_records
+            if record["opening_position"] == opening["position_id"]
+        ]
+        if len(pair) != 2 or {record["A_color"] for record in pair} != {1, -1}:
+            raise RuntimeError("Each opening must have one game per color assignment")
+        score_a = [
+            1.0 if record["winner"] == "A"
+            else 0.0 if record["winner"] == "B"
+            else 0.5
+            for record in pair
+        ]
+        paired_score_differences.append(
+            float(np.mean(2.0 * np.asarray(score_a) - 1.0))
+        )
+
+    score_difference, score_difference_ci = paired_score_interval(
+        paired_score_differences
+    )
+
+    actual_times = np.asarray(a_times + b_times, dtype=np.float64)
+    a_times_array = np.asarray(a_times, dtype=np.float64)
+    b_times_array = np.asarray(b_times, dtype=np.float64)
     return {
         "games": n_games,
         "opening_positions": len(openings),
@@ -332,17 +415,43 @@ def tracked_arena(
         "a_win_rate_%": 100 * a_wins / n_games,
         "b_win_rate_%": 100 * b_wins / n_games,
         "draw_rate_%": 100 * draws / n_games,
+        "a_score_rate_%": 100 * (a_wins + 0.5 * draws) / n_games,
+        "b_score_rate_%": 100 * (b_wins + 0.5 * draws) / n_games,
+        "paired_score_difference_a_minus_b": score_difference,
+        "paired_score_difference_95_ci": score_difference_ci,
         "a_avg_decision_time_s": float(np.mean(a_times)),
         "b_avg_decision_time_s": float(np.mean(b_times)),
+        "a_p95_decision_time_s": float(np.percentile(a_times, 95)),
+        "b_p95_decision_time_s": float(np.percentile(b_times, 95)),
+        "a_compute_budget_utilization_%": 100 * float(np.mean(a_times)) / compute_budget_s,
+        "b_compute_budget_utilization_%": 100 * float(np.mean(b_times)) / compute_budget_s,
+        "a_moves_over_budget_%": 100 * float(np.mean(a_times_array > compute_budget_s)),
+        "b_moves_over_budget_%": 100 * float(np.mean(b_times_array > compute_budget_s)),
+        "moves_over_budget_%": 100 * float(np.mean(actual_times > compute_budget_s)),
         "avg_game_length_turns": float(np.mean(game_lengths)),
         "individual_games": game_records
     }
 
 
-def run_evaluation(minimax_bot, az_bot, ppo_bot):
+def run_evaluation(
+    minimax_bot,
+    az_bot,
+    ppo_bot,
+    n_positions=30,
+    compute_budget_s=0.20,
+):
+    if n_positions < 2:
+        raise ValueError("n_positions must be at least 2 for paired uncertainty estimates")
+    if compute_budget_s <= 0:
+        raise ValueError("compute_budget_s must be positive")
+
+    minimax_bot.time_limit = compute_budget_s
+    az_bot.mcts.time_limit = compute_budget_s
+    az_bot.mcts.sims = 100_000
+
     # Generate one shared set of opening positions.
     openings = generate_opening_positions(
-        n_positions=5,
+        n_positions=n_positions,
         size=19,
         win_len=6,
         opening_stones=9,
@@ -353,11 +462,33 @@ def run_evaluation(minimax_bot, az_bot, ppo_bot):
         "evaluation_settings": {
             "board_size": 19,
             "win_length": 6,
-            "opening_positions": 5,
-            "games_per_matchup": 10,
+            "opening_positions": n_positions,
+            "games_per_matchup": 2 * n_positions,
             "opening_stones": 9,
             "opening_seed": 20261208,
-            "color_swapping": True
+            "color_swapping": True,
+            "per_move_compute_budget_s": compute_budget_s,
+            "compute_budget_type": "wall-clock CPU time per action",
+            "pytorch_cpu_threads": torch.get_num_threads(),
+            "paired_opening_count": n_positions,
+            "paired_bootstrap_replicates": 10_000,
+            "paired_bootstrap_seed": 20261208,
+            "agents": {
+                "Minimax": {
+                    "depth": minimax_bot.max_depth,
+                    "time_limit_s": minimax_bot.time_limit,
+                    "max_candidates": minimax_bot.max_candidates
+                },
+                "AlphaZero": {
+                    "mcts_simulations": az_bot.mcts.sims,
+                    "time_limit_s": az_bot.mcts.time_limit,
+                    "candidate_radius": az_bot.mcts.evaluator.radius
+                },
+                "PPO": {
+                    "action_radius": ppo_bot.action_radius,
+                    "tactical_override": ppo_bot.use_tactics
+                }
+            }
         },
         "matchups": {}
     }
@@ -369,14 +500,15 @@ def run_evaluation(minimax_bot, az_bot, ppo_bot):
 
     for name, (bot_a, bot_b) in matchups.items():
         print(f"\n{'=' * 45}")
-        print(f"Running {name}: 10 games")
+        print(f"Running {name}: {2 * n_positions} games")
         print(f"{'=' * 45}", flush=True)
 
         result = tracked_arena(
             bot_a,
             bot_b,
             openings,
-            name
+            name,
+            compute_budget_s
         )
 
         results["matchups"][name] = result
@@ -388,6 +520,12 @@ def run_evaluation(minimax_bot, az_bot, ppo_bot):
         print(f"Minimax win rate: {result['a_win_rate_%']:.1f}%")
         print(f"Opponent win rate: {result['b_win_rate_%']:.1f}%")
         print(
+            f"Paired score difference (Minimax - opponent): "
+            f"{result['paired_score_difference_a_minus_b']:+.3f} "
+            f"[95% CI {result['paired_score_difference_95_ci'][0]:+.3f}, "
+            f"{result['paired_score_difference_95_ci'][1]:+.3f}]"
+        )
+        print(
             f"Minimax decision time: "
             f"{result['a_avg_decision_time_s']:.3f}s"
         )
@@ -396,17 +534,33 @@ def run_evaluation(minimax_bot, az_bot, ppo_bot):
             f"{result['b_avg_decision_time_s']:.3f}s"
         )
         print(
+            f"Decision-time p95 Minimax/opponent: "
+            f"{result['a_p95_decision_time_s']:.3f}s / "
+            f"{result['b_p95_decision_time_s']:.3f}s"
+        )
+        print(
+            f"Average budget used Minimax/opponent: "
+            f"{result['a_compute_budget_utilization_%']:.1f}% / "
+            f"{result['b_compute_budget_utilization_%']:.1f}%"
+        )
+        print(
+            f"Moves exceeding budget Minimax/opponent: "
+            f"{result['a_moves_over_budget_%']:.1f}% / "
+            f"{result['b_moves_over_budget_%']:.1f}%"
+        )
+        print(
             f"Average game length: "
             f"{result['avg_game_length_turns']:.1f} turns"
         )
 
         # Save after each completed matchup.
-        with open("minimax_evaluation_results.json", "w") as f:
+        with (ROOT / "minimax_evaluation_results.json").open("w") as f:
             json.dump(results, f, indent=4)
 
         print("\nMatchup results saved.", flush=True)
 
     print("\nAll evaluations completed.")
+    return results
 
 
 if __name__ == "__main__":
@@ -416,6 +570,8 @@ if __name__ == "__main__":
         "--smoke-only",
         action="store_true"
     )
+    parser.add_argument("--positions", type=int, default=30)
+    parser.add_argument("--compute-budget-s", type=float, default=0.20)
 
     args = parser.parse_args()
 
@@ -423,7 +579,7 @@ if __name__ == "__main__":
     np.random.seed(42)
     torch.manual_seed(42)
 
-    minimax_bot, az_bot, ppo_bot = load_bots()
+    minimax_bot, az_bot, ppo_bot = load_bots(args.compute_budget_s)
 
     bots = (minimax_bot, az_bot, ppo_bot)
 
@@ -433,6 +589,8 @@ if __name__ == "__main__":
         run_evaluation(
             minimax_bot,
             az_bot,
-            ppo_bot
+            ppo_bot,
+            n_positions=args.positions,
+            compute_budget_s=args.compute_budget_s,
         )
 

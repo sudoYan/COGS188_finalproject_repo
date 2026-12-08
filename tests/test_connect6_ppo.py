@@ -2,8 +2,10 @@ import numpy as np
 import torch
 
 from connect6_ppo import (
+    Connect6ActorCritic,
     Connect6Env,
     PPOAgent,
+    _augment_ppo_batch,
     compute_gae,
     legal_action_mask,
     load_ppo_checkpoint,
@@ -46,6 +48,38 @@ def test_legal_mask_falls_back_to_empty_cells_when_no_nearby_move_remains():
     game.board[0, 0] = 0
 
     assert np.flatnonzero(legal_action_mask(game, radius=2)).tolist() == [0]
+
+
+def test_ppo_agent_takes_an_immediate_win_before_consulting_its_policy():
+    model = Connect6ActorCritic(channels=8, residual_blocks=1)
+    game = Connect6Env(size=9, win_len=6)
+    game.board[4, :5] = 1
+
+    assert PPOAgent(model, device="cpu")(game) == (4, 5)
+
+
+def test_ppo_agent_blocks_an_opponent_one_move_win():
+    model = Connect6ActorCritic(channels=8, residual_blocks=1)
+    game = Connect6Env(size=9, win_len=6)
+    game.board[4, :5] = -1
+
+    assert PPOAgent(model, device="cpu")(game) == (4, 5)
+
+
+def test_ppo_symmetry_augmentation_transforms_state_mask_and_action_together():
+    observations = torch.zeros((1, 4, 5, 5))
+    observations[0, 0, 1, 2] = 1
+    masks = torch.zeros((1, 25), dtype=torch.bool)
+    masks[0, 7] = True
+    actions = torch.tensor([7])
+
+    augmented, augmented_masks, augmented_actions = _augment_ppo_batch(
+        observations, masks, actions, rotations=1, reflect=True
+    )
+
+    assert augmented[0, 0, 2, 3] == 1
+    assert augmented_actions.tolist() == [13]
+    assert augmented_masks[0, 13]
 
 
 def test_environment_detects_a_win_on_the_placed_stone():

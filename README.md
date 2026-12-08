@@ -29,6 +29,13 @@ agent = PPOAgent(model)
 print(evaluate_ppo(agent, games=20, board_size=19, win_len=6))
 ```
 
+At inference, `PPOAgent` applies the shared tactical override before using the
+learned policy: it takes available wins, completes a win within the current
+two-stone turn, and blocks imminent opponent threats. Pass `use_tactics=False`
+to evaluate the raw policy separately. PPO update batches also receive a
+random board rotation/reflection, with action coordinates and legal masks
+transformed together and old action probabilities recomputed before the update.
+
 For quick experiments, use a smaller board (for example `board_size=9`,
 `win_len=6`) and fewer updates. Training is self-play from initialized weights;
 increase the number of updates and episodes for a meaningful strength
@@ -44,6 +51,21 @@ decision time. In the main notebook, pass the existing `az_bot` as
 `opponent=evaluate_ppo(..., opponent=az_bot)` to measure PPO against AlphaZero
 on the same board with alternating colors.
 
+The main notebook's final evaluation cell loads saved AlphaZero and PPO
+checkpoints, smoke-tests all three agents, then runs 30 paired 19x19 openings
+(60 games per matchup) by default. Minimax and AlphaZero receive the same
+200-ms wall-clock cap per decision; PyTorch inference is restricted to one
+thread so the CPU agents share a single-core budget. PPO runs under that cap and reports its
+actual compute use. Results include paired-opening score differences with a
+bootstrap confidence interval, win/draw/loss, mean/p95 latency, budget
+utilization, and over-budget move rate. Treat wide intervals as inconclusive.
+The evaluation Minimax baseline uses depth-2 iterative deepening and at most
+four radius-2 candidate moves per node to stay responsive to that deadline.
+AlphaZero MCTS applies tactical selection at every expanded node, uses the
+same radius-restricted candidate set for training and search, and can warm-start
+from validated replay examples. `python evaluate_models.py --smoke-only`
+checks the three agents without starting the tournament. Use
+`--positions N --compute-budget-s S` to configure the evaluation.
 
 ## Minimax with Alpha-Beta Pruning
 

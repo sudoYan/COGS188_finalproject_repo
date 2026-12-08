@@ -1,4 +1,6 @@
 
+import time
+
 from connect6_ppo import Connect6Env
 from connect6_minimax import MinimaxAgent
 
@@ -76,3 +78,17 @@ def test_populated_board():
     assert move in game.get_valid_moves()
     assert isinstance(move[0], int)
     assert isinstance(move[1], int)
+
+
+def test_tiny_budget_returns_legal_fallback_without_finishing_candidate_search():
+    game = Connect6Env(size=19, win_len=6)
+    game.board[9, 9] = 1
+    game.board[9, 10] = -1
+    agent = MinimaxAgent(time_limit=1e-6)
+
+    start = time.perf_counter()
+    move = agent(game)
+    elapsed = time.perf_counter() - start
+
+    assert move in game.get_valid_moves()
+    assert elapsed < 0.05

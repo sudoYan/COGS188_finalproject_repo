@@ -18,6 +18,8 @@ from torch import nn
 from torch.distributions import Categorical
 from torch.nn import functional as F
 
+from connect6_tactics import tactical_move
+
 
 @dataclass(frozen=True)
 class PPOConfig:
@@ -282,15 +284,22 @@ class PPOAgent:
         model: Connect6ActorCritic,
         device: str | torch.device | None = None,
         action_radius: int | None = 2,
+        use_tactics: bool = True,
     ) -> None:
         self.device = torch.device(
             device or ("cuda" if torch.cuda.is_available() else "cpu")
         )
         self.model = model.to(self.device)
         self.action_radius = action_radius
+        self.use_tactics = use_tactics
 
     @torch.no_grad()
     def __call__(self, game: object) -> tuple[int, int]:
+        if self.use_tactics:
+            move = tactical_move(game)
+            if move is not None:
+                return move
+
         observation = torch.as_tensor(
             observation_from_game(game), dtype=torch.float32, device=self.device
         ).unsqueeze(0)
@@ -411,21 +420,38 @@ def _update_policy(
             advantages.std(unbiased=False) + 1e-8
         )
 
+    observations, masks, actions = _augment_ppo_batch(
+        batch["observations"],
+        batch["masks"],
+        batch["actions"],
+        random.randrange(4),
+        random.random() < 0.5,
+    )
+    was_training = model.training
+    model.eval()
+    with torch.no_grad():
+        old_logits, _ = model(observations)
+        old_distribution = Categorical(
+            logits=old_logits.masked_fill(~masks, -torch.inf)
+        )
+        old_log_probs = old_distribution.log_prob(actions)
+    model.train(was_training)
+
     totals = {"policy_loss": 0.0, "value_loss": 0.0, "entropy": 0.0}
     updates = 0
     for _ in range(config.ppo_epochs):
         order = torch.randperm(count, device=device)
         for indices in order.split(config.minibatch_size):
-            observations = batch["observations"][indices]
-            masks = batch["masks"][indices]
-            if not masks.any(dim=1).all():
+            selected_observations = observations[indices]
+            selected_masks = masks[indices]
+            if not selected_masks.any(dim=1).all():
                 raise RuntimeError("PPO batch contains a state with no legal action")
-            logits, values = model(observations)
+            logits, values = model(selected_observations)
             distribution = Categorical(
-                logits=logits.masked_fill(~masks, -torch.inf)
+                logits=logits.masked_fill(~selected_masks, -torch.inf)
             )
-            new_log_probs = distribution.log_prob(batch["actions"][indices])
-            ratio = (new_log_probs - batch["old_log_probs"][indices]).exp()
+            new_log_probs = distribution.log_prob(actions[indices])
+            ratio = (new_log_probs - old_log_probs[indices]).exp()
             selected_advantages = advantages[indices]
             unclipped = ratio * selected_advantages
             clipped = ratio.clamp(
@@ -451,6 +477,29 @@ def _update_policy(
             updates += 1
 
     return {name: value / updates for name, value in totals.items()}
+
+
+def _augment_ppo_batch(
+    observations: torch.Tensor,
+    masks: torch.Tensor,
+    actions: torch.Tensor,
+    rotations: int,
+    reflect: bool,
+) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+    """Apply one board symmetry consistently to states, masks, and actions."""
+    size = observations.shape[-1]
+
+    def transform(planes: torch.Tensor) -> torch.Tensor:
+        transformed = torch.rot90(planes, rotations, dims=(-2, -1))
+        return torch.flip(transformed, dims=(-1,)) if reflect else transformed
+
+    action_planes = F.one_hot(actions, num_classes=size * size).reshape(
+        -1, 1, size, size
+    )
+    transformed_observations = transform(observations)
+    transformed_masks = transform(masks.reshape(-1, 1, size, size)).flatten(1)
+    transformed_actions = transform(action_planes).flatten(1).argmax(dim=1)
+    return transformed_observations, transformed_masks, transformed_actions
 
 
 def random_bot(game: object) -> tuple[int, int]:
