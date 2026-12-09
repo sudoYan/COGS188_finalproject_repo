@@ -104,7 +104,9 @@ We use several metrics to compare the agents.
 
 **Win rate:** Win rate measures the percentage of games won by an agent:
 
-Win rate = (Number of games won / Total games played) × 100
+$$
+Win rate = (Games\_won / Total\_games) × 100
+$$
 
 A higher win rate indicates better performance in the evaluated matchups.
 
@@ -181,7 +183,7 @@ The average game length was 26.73 turns for Minimax-versus-AlphaZero matches, 19
 
 ## 6. Discussion
 
-The results show that both reinforcement-learning-based agents performed better than the Minimax baseline. AlphaZero achieved 83.3% against Minimax, while PPO achieved 73.3%. The direct AlphaZero-versus-PPO result establishes their relative performance more clearly: AlphaZero achieved 75.0%, PPO 5.0%, and 12.0% of games were draws. Both learned agents also used less average decision time than Minimax.
+The results show that both reinforcement-learning-based agents performed better than the Minimax baseline. AlphaZero achieved 83.3% against Minimax, while PPO achieved 73.3%. The direct AlphaZero-versus-PPO result establishes their relative performance more clearly: AlphaZero achieved 75.0%, PPO 5.0%, and 20.0% of games were draws. Both learned agents also used less average decision time than Minimax.
 
 AlphaZero's results suggest that combining neural-network evaluations with MCTS can be effective in Connect Six. The policy network guides the search toward promising moves, while the value network estimates the quality of board positions. This allows the agent to use learned patterns when deciding which parts of the search tree deserve attention. The result is consistent with the motivation behind AlphaZero, which combines self-play learning with search rather than relying entirely on a fixed heuristic.
 
