@@ -4,6 +4,78 @@ This project compares search-based and reinforcement-learning agents for
 Connect-Six. The main experiment notebook is
 [`FinalProject_Connectsix.ipynb`](./FinalProject_Connectsix.ipynb).
 
+## AlphaZero (MCTS + Neural Network)
+
+### Overview
+
+The AlphaZero agent combines a convolutional policy/value network with Monte Carlo
+Tree Search (MCTS) and learns from its own self-play games. It does not need a
+pre-made game dataset; the only use of stored games is the optional replay warm-up
+described below. The agent is implemented in the AlphaZero ("Method 1") cells of
+[`FinalProject_Connectsix.ipynb`](./FinalProject_Connectsix.ipynb), with two
+supporting modules:
+
+- [`connect6_tactics.py`](./connect6_tactics.py): the shared `tactical_move` helper
+  (win now, finish a win within the current two-stone turn, or block an imminent
+  opponent threat), also used by PPO.
+- [`connect6_replay.py`](./connect6_replay.py): `load_alphazero_replay`, which
+  validates a replay archive and turns it into training examples.
+
+The trained 19x19 weights are stored in `az_connect6_19.pt`.
+
+### How it works
+
+- **One stone is one move.** The game places a single stone per call, and control only
+  passes to the opponent after the second stone of a turn. During search, a value is
+  negated only at nodes where the player to move actually changes.
+- **Input.** Four 19x19 planes from the point of view of the player to move: own
+  stones, opponent stones, empty cells, and the first stone already placed in the
+  current turn (all zeros on a first stone). The same network therefore picks both
+  stones of a turn.
+- **Network.** `PolicyValueNet`: a 3x3 convolution stem, residual blocks (default 64
+  channels, 4 blocks), a policy head with one logit per cell, and a value head with a
+  `tanh` output. It is fully convolutional, so it accepts other board sizes.
+- **Candidate moves.** Moves are limited to empty cells within a radius of two stones
+  of an existing stone (the opening is the center cell).
+- **Search.** MCTS with PUCT selection (`c_puct` 1.5 by default), Dirichlet noise at the
+  root during self-play, and an optional wall-clock `time_limit` per move. The tactical
+  move is applied at every node expansion and before the final move is returned.
+- **Self-play.** `self_play_game` plays one game against itself and stores
+  `(board encoding, MCTS visit distribution, final result)` for every stone. A move
+  forced by the tactical rule is stored as a one-hot target.
+- **Training.** Loss = cross-entropy between the policy and the MCTS visit
+  distribution + mean squared error between the value and the game result, with random
+  rotations and reflections of each training example. `alphazero_train` alternates
+  self-play and gradient steps and evaluates against a random player every few
+  iterations.
+- **Style diversity.** Each self-play game randomly picks one of three exploration
+  settings (`c_puct`, number of sampled opening stones, Dirichlet strength, noise
+  fraction, temperature).
+
+### Training and use
+
+```python
+net, log = alphazero_train(
+    size=19, win_len=6, iterations=20, games_per_iter=10, sims=30,
+    train_steps_per_iter=100, eval_every=5, eval_games=4, eval_sims=30,
+    ckpt_path="az_connect6_19.pt",
+)
+az_bot = AlphaZeroBot(net, sims=400)       # callable: az_bot(game) -> (row, col)
+```
+
+`AlphaZeroBot` follows the notebook's `bot(game) -> (row, col)` interface, so it can be
+passed to `play_match` and `arena`. Pass `time_limit=0.2` to cap each move at 200 ms.
+The training run recorded in the notebook used the settings above and took about 92
+minutes, with 189-312 seconds per iteration.
+
+To load saved weights:
+
+```python
+net = PolicyValueNet(in_ch=4, ch=64, blocks=4)
+net.load_state_dict(torch.load("az_connect6_19.pt", map_location="cpu", weights_only=True))
+net.eval()
+```
+
 ## Model-free PPO
 
 [`connect6_ppo.py`](./connect6_ppo.py) contains a standalone Connect-Six
