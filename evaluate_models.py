@@ -13,6 +13,7 @@ import torch.nn.functional as F
 
 from connect6_minimax import MinimaxAgent
 from connect6_ppo import PPOAgent, load_ppo_checkpoint
+from connect6_tactics import tactical_move
 
 
 ROOT = Path(__file__).resolve().parent
@@ -32,7 +33,6 @@ def load_notebook_agents():
         "class PolicyValueNet(nn.Module):",
         "class MCTS:",
         "class AlphaZeroBot:",
-        "from connect6_tactics import tactical_move",
     )
     for marker in required:
         matches = [source for source in code if marker in source]
@@ -495,7 +495,8 @@ def run_evaluation(
 
     matchups = {
         "Minimax vs AlphaZero": (minimax_bot, az_bot),
-        "Minimax vs PPO": (minimax_bot, ppo_bot)
+        "Minimax vs PPO": (minimax_bot, ppo_bot),
+        "AlphaZero vs PPO": (az_bot, ppo_bot),
     }
 
     for name, (bot_a, bot_b) in matchups.items():

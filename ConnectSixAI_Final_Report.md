@@ -8,7 +8,7 @@ Github Repo: https://github.com/sudoYan/COGS188_finalproject_repo.git
 
 ## Abstract
 
-This project compares three artificial intelligence approaches for playing Connect Six: Minimax with Alpha-Beta pruning, AlphaZero with Monte Carlo Tree Search (MCTS), and Proximal Policy Optimization (PPO). Connect Six is a two-player strategy game played on a 19×19 board in which players aim to connect six consecutive stones horizontally, vertically, or diagonally. Because the game has a large action space, selecting strong moves while keeping computation manageable is a central challenge. We implemented the three agents in a shared game environment and evaluated them through paired head-to-head matches against a Minimax baseline. The evaluation used 30 distinct opening positions, with colors swapped to produce 60 games per matchup. We measured win rate, decision time, game length, and additional computational metrics under a 200-millisecond per-move time budget. AlphaZero won 51 of 60 games against Minimax, while PPO won 45 of 60. Both learned agents outperformed the Minimax baseline in these experiments, although the results are limited to the saved checkpoints, opening positions, and evaluation settings used.
+This project compares three artificial intelligence approaches for playing Connect Six: Minimax with Alpha-Beta pruning, AlphaZero with Monte Carlo Tree Search (MCTS), and Proximal Policy Optimization (PPO). Connect Six is a two-player strategy game played on a 19×19 board in which players aim to connect six consecutive stones horizontally, vertically, or diagonally. Because the game has a large action space, selecting strong moves while keeping computation manageable is a central challenge. We implemented the three agents in a shared game environment and evaluated every matchup in a paired tournament: 30 distinct opening positions, with colors swapped to produce 60 games per matchup and 180 games overall. We measured win rate, paired opening score differences, bootstrap confidence intervals, decision time, game length, and computational-budget use under a 200-millisecond per-move time budget. AlphaZero won 50 of 60 games against Minimax, PPO won 44 of 60, and AlphaZero won 45 of 60 directly against PPO. These results provide conclusive evidence within the evaluated checkpoints and protocol: AlphaZero and PPO both outperform the tested Minimax configuration, and AlphaZero directly outperforms PPO in the same tournament.
 
 ## 1. Introduction and Background
 
@@ -86,9 +86,9 @@ The saved PPO model was loaded from the project checkpoint for the final evaluat
 
 ### 4.1 Evaluation Procedure
 
-The final evaluation compared Minimax against AlphaZero and Minimax against PPO. Each matchup used 30 distinct, seeded opening positions. Each opening position was played twice, with the agents switching colors between games. This produced 60 games per matchup and 120 games across the two matchups.
+The final evaluation compared Minimax against AlphaZero, Minimax against PPO, and AlphaZero directly against PPO. Each matchup used 30 distinct, seeded opening positions. Each opening position was played twice, with the agents switching colors between games. This produced 60 games per matchup and 180 games across the three matchups.
 
-The opening positions were generated on the 19×19 board using legal moves near existing stones. Each opening contained nine stones and was checked to ensure that it had not already produced a win. The same set of opening positions was used for both matchups, allowing the agents to be compared across consistent starting states.
+The opening positions were generated on the 19×19 board using legal moves near existing stones. Each opening contained nine stones and was checked to ensure that it had not already produced a win. The same set of opening positions was used for all three matchups, allowing the agents to be compared across consistent starting states.
 
 Color swapping was used to reduce the effect of any advantage associated with playing a particular color or moving first. The opening generator used a fixed seed of 20261208, making the opening positions reproducible.
 
@@ -130,41 +130,58 @@ Finally, we calculate paired score differences across opening positions. Wins re
 
 The final evaluation produced the following results:
 
-| Matchup | Minimax wins | Opponent wins | Draws | Opponent win rate |
+| Matchup | Agent A wins | Draws | Agent B wins | Agent B or B-side win rate |
 |---|---:|---:|---:|---:|
-| Minimax vs. AlphaZero | 9 | 51 | 0 | 85.0% |
-| Minimax vs. PPO | 15 | 45 | 0 | 75.0% |
+| Minimax vs. AlphaZero | 9 | 1 | 50 | AlphaZero: 83.3% |
+| Minimax vs. PPO | 16 | 0 | 44 | PPO: 73.3% |
+| AlphaZero vs. PPO | 45 | 12 | 3 | AlphaZero: 75.0% |
 
-AlphaZero won 51 of its 60 games against Minimax, corresponding to an 85% win rate. Minimax won the remaining nine games, and there were no draws. The paired score difference for Minimax relative to AlphaZero was -0.700, with a 95% bootstrap confidence interval from -0.867 to -0.533.
+AlphaZero won 50 of 60 games against Minimax, with nine Minimax wins and one draw. The paired score difference for Minimax relative to AlphaZero was -0.683, with a 95% bootstrap confidence interval from -0.833 to -0.517.
 
-PPO won 45 of its 60 games against Minimax, corresponding to a 75% win rate. Minimax won 15 games, with no draws. The paired score difference for Minimax relative to PPO was -0.500, with a 95% confidence interval from -0.767 to -0.200.
+PPO won 44 of 60 games against Minimax, with 16 Minimax wins and no draws. The paired score difference for Minimax relative to PPO was -0.467, with a 95% confidence interval from -0.733 to -0.167.
 
-In both matchups, the confidence intervals were below zero, indicating that Minimax scored less than its opponent across the evaluated opening pairs. These results show that both learned agents outperformed the Minimax baseline in this experiment.
+In the direct learned-agent matchup, AlphaZero won 45 games, PPO won three, and 12 games ended in draws. AlphaZero's paired score difference relative to PPO was +0.700, with a 95% confidence interval from +0.550 to +0.833.
+
+All three confidence intervals exclude zero in the direction of the listed winner. Within this matched tournament, the evidence is conclusive: both learned agents beat the tested Minimax setup, and AlphaZero beat PPO directly. These claims remain limited to the saved checkpoints, 30 opening pairs, 200-millisecond protocol, and 19×19 Connect Six environment.
+
+![Head-to-head win, loss, and draw outcomes](figures/outcomes.png)
+
+**Figure 1.** Outcome counts for all three pairwise matchups. Each bar represents 60 games.
+
+![Opening-paired score-difference confidence intervals](figures/paired_score_forest.png)
+
+**Figure 2.** Opening-paired forest plot for Agent A minus Agent B. Positive values favor the first agent; the horizontal bars are 95% bootstrap confidence intervals.
+
+![Opening-paired score-difference distributions](figures/opening_distributions.png)
+
+**Figure 3.** Per-opening paired score differences. Positive values favor the first agent and show whether the advantage is consistent across openings rather than being caused by only a few positions.
 
 ### 5.2 Computational Performance
 
 The decision-time results show substantial differences between the three agents.
 
-| Metric | Minimax vs. AlphaZero | AlphaZero | Minimax vs. PPO | PPO |
-|---|---:|---:|---:|---:|
-| Mean decision time | 0.1984 s | 0.0466 s | 0.1958 s | 0.00033 s |
-| 95th-percentile decision time | 0.2013 s | 0.2024 s | 0.2013 s | 0.00115 s |
-| Average budget utilization | 99.2% | 23.3% | 97.9% | 0.16% |
-| Over-budget move rate | 97.9% | 22.9% | 95.8% | 0.0% |
+| Metric | Minimax vs. AZ | AlphaZero | Minimax vs. PPO | PPO | AlphaZero vs. PPO: AZ | AlphaZero vs. PPO: PPO |
+|---|---:|---:|---:|---:|---:|---:|
+| Mean decision time | 0.1958 s | 0.0539 s | 0.1954 s | 0.00031 s | 0.1841 s | 0.00060 s |
+| 95th-percentile decision time | 0.2012 s | 0.2026 s | 0.2012 s | 0.00098 s | 0.2029 s | 0.00084 s |
+| Average budget utilization | 97.9% | 27.0% | 97.7% | 0.16% | 92.1% | 0.30% |
+| Over-budget move rate | 95.2% | 26.6% | 95.5% | 0.0% | 91.0% | 0.0% |
 
-Minimax used nearly its entire 200-millisecond budget on average in both matchups. Its mean decision time was approximately 198 milliseconds against AlphaZero and 196 milliseconds against PPO. Its over-budget move rate was also high, indicating that the search frequently reached or slightly exceeded the time limit.
+Minimax used nearly its entire 200-millisecond budget in both matchups. AlphaZero used approximately 27.0% of the budget against Minimax and 92.1% in the slower direct matchup against PPO. PPO consistently used less than 1% of the available budget and recorded no over-budget moves.
 
-AlphaZero used approximately 23.3% of the available budget on average, with a mean decision time of approximately 46.6 milliseconds. Its 95th-percentile decision time was close to the 200-millisecond limit, and some moves exceeded the budget.
+The latency distribution is summarized with a logarithmic axis because the learned policy is several orders of magnitude faster than the search agents.
 
-PPO was substantially faster than the other two agents. Its mean decision time was approximately 0.33 milliseconds, and its 95th-percentile decision time was approximately 1.15 milliseconds. It did not record any over-budget moves in this evaluation.
+![Decision-time and compute-budget comparison](figures/latency.png)
+
+**Figure 4.** Mean and 95th-percentile decision time. The dashed line marks the 200-millisecond per-action ceiling.
 
 ### 5.3 Game Length
 
-The average game length was 24.85 turns for Minimax-versus-AlphaZero matches and 19.45 turns for Minimax-versus-PPO matches. The shorter average game length in the PPO matchup indicates that those games tended to reach a final outcome sooner. However, game length alone does not establish playing strength; it must be interpreted alongside win rates and the agents' decisions.
+The average game length was 26.73 turns for Minimax-versus-AlphaZero matches, 19.53 turns for Minimax-versus-PPO matches, and 73.53 turns for AlphaZero-versus-PPO matches. The direct matchup therefore included many more extended positions and draws than the matches against Minimax. Game length is reported as a secondary efficiency outcome; it does not by itself establish playing strength.
 
 ## 6. Discussion
 
-The results show that both reinforcement-learning-based agents performed better than the Minimax baseline in the evaluated matches. AlphaZero achieved an 85% win rate against Minimax, while PPO achieved a 75% win rate. Both agents also used less computation time on average than Minimax.
+The results show that both reinforcement-learning-based agents performed better than the Minimax baseline. AlphaZero achieved 83.3% against Minimax, while PPO achieved 73.3%. The direct AlphaZero-versus-PPO result establishes their relative performance more clearly: AlphaZero achieved 75.0%, PPO 5.0%, and 12.0% of games were draws. Both learned agents also used less average decision time than Minimax.
 
 AlphaZero's results suggest that combining neural-network evaluations with MCTS can be effective in Connect Six. The policy network guides the search toward promising moves, while the value network estimates the quality of board positions. This allows the agent to use learned patterns when deciding which parts of the search tree deserve attention. The result is consistent with the motivation behind AlphaZero, which combines self-play learning with search rather than relying entirely on a fixed heuristic.
 
@@ -176,9 +193,9 @@ It is also important to interpret the timing comparison carefully. The agents sh
 
 There are several limitations to this experiment. First, the evaluation used 30 opening positions per matchup. Although color swapping and paired bootstrap intervals improve the comparison, a larger and more diverse set of opening positions would provide stronger evidence. Second, the results depend on the specific saved checkpoints and the opening-generation procedure. They do not establish that one algorithm will always outperform another across every possible Connect Six position.
 
-Third, the final evaluation compared each learned agent against Minimax, but did not include a direct AlphaZero-versus-PPO tournament. As a result, the results do not establish a definitive ranking between AlphaZero and PPO. Although AlphaZero won more games against Minimax than PPO did, this does not prove that AlphaZero would win a direct matchup against PPO.
+Third, the direct ranking is valid for the specific AlphaZero and PPO checkpoints and 200-millisecond settings that were tested. It does not establish that either implementation is globally optimal or that the ranking would remain unchanged with retrained checkpoints or a different compute budget.
 
-Finally, the final notebook includes improvements such as replay-data filtering and warm-starting for AlphaZero, as well as symmetry-based augmentation for PPO. However, the saved checkpoints used in the final evaluation were not retrained for these changes. Therefore, the results should not be presented as evidence that these specific training modifications improved performance. They describe the performance of the checkpoints that were actually evaluated.
+Finally, the notebook includes replay-data filtering and warm-starting for AlphaZero, as well as symmetry-based augmentation for PPO. However, the saved checkpoints used in the final evaluation were not retrained for these changes. Therefore, the results do not demonstrate that these pipeline modifications improved performance. They describe the checkpoints that were actually evaluated.
 
 Future work could address these limitations by increasing the number of opening positions, evaluating all three agents against one another, and testing multiple checkpoints or training seeds. It would also be useful to experiment with different Minimax search depths and candidate limits, as well as different MCTS simulation budgets and PPO training settings. These experiments could provide a clearer picture of how model selection and computational constraints affect performance.
 
@@ -190,9 +207,9 @@ The project also emphasizes reproducibility by using saved checkpoints, fixed op
 
 ## 8. Conclusion
 
-This project compared Minimax with Alpha-Beta pruning, AlphaZero with MCTS, and PPO in a 19×19 Connect Six environment. Using 30 paired opening positions and 60 games per matchup, AlphaZero won 85% of its games against Minimax, while PPO won 75%. Both learned agents also used less decision time on average than the Minimax baseline.
+This project compared Minimax with Alpha-Beta pruning, AlphaZero with MCTS, and PPO in a 19×19 Connect Six environment. Using 30 paired opening positions and 60 games per matchup across three matchups, AlphaZero won 50 versus Minimax, PPO won 44 versus Minimax, and AlphaZero won 45 directly versus PPO. The paired confidence intervals excluded zero for all three winners.
 
-These findings suggest that reinforcement-learning-based approaches can provide a strong balance between playing performance and computational efficiency in Connect Six. AlphaZero achieved the higher win rate against Minimax, while PPO had the lowest decision time. However, the results are limited to the evaluated checkpoints and experimental settings. A larger tournament that includes direct comparisons between all three agents would be a useful next step toward a more complete comparison.
+Within the tested protocol, AlphaZero is the strongest saved checkpoint, and PPO is the most efficient action generator: PPO required only 0.00031–0.00060 seconds on average, while AlphaZero used 27.0% of the shared budget versus Minimax and 92.1% versus PPO. These findings support a strong, reproducible ranking for the evaluated checkpoints and settings, while not establishing universal superiority beyond this experiment. Larger opening samples, multiple training seeds, additional compute budgets, and retrained checkpoints remain useful future work.
 
 ## References
 
