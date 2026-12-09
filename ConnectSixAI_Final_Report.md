@@ -1,5 +1,11 @@
 # AI Strategies for Connect Six: Comparing Minimax, AlphaZero, and Proximal Policy Optimization
 
+Aryan Dixit
+Madhav Singhvi
+Vishnu Nandurkar
+
+Github Repo: https://github.com/sudoYan/COGS188_finalproject_repo.git
+
 ## Abstract
 
 This project compares three artificial intelligence approaches for playing Connect Six: Minimax with Alpha-Beta pruning, AlphaZero with Monte Carlo Tree Search (MCTS), and Proximal Policy Optimization (PPO). Connect Six is a two-player strategy game played on a 19×19 board in which players aim to connect six consecutive stones horizontally, vertically, or diagonally. Because the game has a large action space, selecting strong moves while keeping computation manageable is a central challenge. We implemented the three agents in a shared game environment and evaluated them through paired head-to-head matches against a Minimax baseline. The evaluation used 30 distinct opening positions, with colors swapped to produce 60 games per matchup. We measured win rate, decision time, game length, and additional computational metrics under a 200-millisecond per-move time budget. AlphaZero won 51 of 60 games against Minimax, while PPO won 45 of 60. Both learned agents outperformed the Minimax baseline in these experiments, although the results are limited to the saved checkpoints, opening positions, and evaluation settings used.
