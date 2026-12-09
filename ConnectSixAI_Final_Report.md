@@ -1,7 +1,7 @@
 # AI Strategies for Connect Six: Comparing Minimax, AlphaZero, and Proximal Policy Optimization
 
-Aryan Dixit
-Madhav Singhvi
+Aryan Dixit  
+Madhav Singhvi  
 Vishnu Nandurkar
 
 Github Repo: https://github.com/sudoYan/COGS188_finalproject_repo.git
