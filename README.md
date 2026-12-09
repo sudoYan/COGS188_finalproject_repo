@@ -4,7 +4,9 @@ This project compares search-based and reinforcement-learning agents for
 Connect-Six. The main experiment notebook is
 [`FinalProject_Connectsix.ipynb`](./FinalProject_Connectsix.ipynb).
 The Final Report PDF is
-[`ConnectSixAI_Final_Report.pdf`](./ConnectSixAI_Final_Report.pdf)
+[`ConnectSixAI_Final_Report.pdf`](./ConnectSixAI_Final_Report.pdf).
+An HTML version of the Report is also included at
+[`ConnectSixAI_Final_Report.html`](./ConnectSixAI_Final_Report.html).
 
 ## AlphaZero (MCTS + Neural Network)
 
